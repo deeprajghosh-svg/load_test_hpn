@@ -1,0 +1,42 @@
+{
+  "leadCascadeFlow": [
+    "Referrer (Victoria Blackwood) creates and submits a referral lead for Basement Waterproofing in Zip 03282.",
+    "Route delivers lead to Matthew Jenkins (Primary).",
+    "If declined or expired, cascades to Samantha Harrington (Secondary).",
+    "If declined or expired, cascades to Matthew Sutherland (Tertiary)."
+  ],
+  "contractors": [
+    {
+      "tier": "Referrer",
+      "contractorName": "Victoria Blackwood",
+      "email": "t4157@yopmail.com",
+      "company": "Quantum Cabinet Refacing Solutions LLC",
+      "tradeConfiguration": "Primary: Cabinet Refacing",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Primary",
+      "contractorName": "Matthew Jenkins",
+      "email": "t6563@yopmail.com",
+      "company": "Elite Basement Waterproofing Solutions Inc.",
+      "tradeConfiguration": "Primary: Basement Waterproofing",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Secondary",
+      "contractorName": "Samantha Harrington",
+      "email": "t8885@yopmail.com",
+      "company": "Evergreen Awnings & Pergolas Renovations Co.",
+      "tradeConfiguration": "Secondary: Basement Waterproofing (Primary: Awnings & Pergolas)",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Tertiary",
+      "contractorName": "Matthew Sutherland",
+      "email": "t3129@yopmail.com",
+      "company": "Summit Bathroom Remodeling Masters Group LLC",
+      "tradeConfiguration": "Tertiary: Basement Waterproofing (Primary: Bathroom Remodeling — Custom)",
+      "status": "Active Seat (Vetted & Funded)"
+    }
+  ]
+}

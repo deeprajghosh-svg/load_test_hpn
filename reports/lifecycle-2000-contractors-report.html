@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HPN 2000 Contractor Lifecycle Load Test (2s Pacing) - Load Test Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 2rem; margin: 0; }
+    .container { max-width: 1300px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    .header h1 { margin: 0 0 0.5rem 0; font-size: 2rem; color: var(--primary); }
+    .verdict-banner { background: var(--card-bg); border-left: 6px solid #10b981; padding: 1.25rem; border-radius: 8px; margin-bottom: 2rem; font-size: 1.15rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .kpi-title { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .kpi-value { font-size: 2rem; font-weight: bold; }
+    .kpi-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: rgba(0,0,0,0.2); color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; }
+    tr:hover { background: rgba(255,255,255,0.02); }
+    .badge { padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-pass { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .badge-fail { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 HPN 2000 Contractor Lifecycle Load Test (2s Pacing)</h1>
+      <p style="color: var(--text-muted); margin: 0;">Generated on: Thu, 01 Oct 2026 14:40:06 GMT | Target VUs: <strong>2</strong></p>
+    </div>
+
+    <div class="verdict-banner">
+      <span>Status Verdict: ✅ STABLE (Within SLA)</span>
+      <span class="badge badge-pass" style="font-size: 1rem; padding: 0.4rem 1rem;">PASS</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kpi-title">Peak Concurrency</div>
+        <div class="kpi-value" style="color: var(--primary);">2 <span style="font-size: 1rem; color: var(--text-muted);">VUs</span></div>
+        <div class="kpi-sub">Total Iterations: 10</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">Throughput (RPS)</div>
+        <div class="kpi-value">3.6 <span style="font-size: 1rem; color: var(--text-muted);">req/s</span></div>
+        <div class="kpi-sub">Total requests: 118</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">Failure Rate</div>
+        <div class="kpi-value" style="color: var(--success);">0.00%</div>
+        <div class="kpi-sub">0 failed / 118 passed</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">p(95) Response Time</div>
+        <div class="kpi-value" style="color: var(--success);">610.9 <span style="font-size: 1rem; color: var(--text-muted);">ms</span></div>
+        <div class="kpi-sub">SLA Target: &lt; 3000ms</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h3 style="margin-top: 0;">🎯 Targets with Pass / Fail Next to Percentiles</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Observed Value</th>
+            <th>Target SLA</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Average Latency</strong></td>
+            <td>359.7 ms</td>
+            <td>&lt; 1500 ms</td>
+            <td><span class="badge badge-pass">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>p(50) (Median)</strong></td>
+            <td>304.4 ms</td>
+            <td>&lt; 1000 ms</td>
+            <td><span class="badge badge-pass">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>p(90) Latency</strong></td>
+            <td>407.8 ms</td>
+            <td>&lt; 2000 ms</td>
+            <td><span class="badge badge-pass">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>p(95) Latency</strong></td>
+            <td>610.9 ms</td>
+            <td>&lt; 3000 ms</td>
+            <td><span class="badge badge-pass">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>p(99) Latency</strong></td>
+            <td>0.0 ms</td>
+            <td>&lt; 5000 ms</td>
+            <td><span class="badge badge-pass">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>Max Latency</strong></td>
+            <td>1464.1 ms</td>
+            <td>-</td>
+            <td><span class="badge badge-pass">INFORMATIONAL</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top: 0;">📋 Per-Endpoint Performance Breakdown</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Endpoint / Operation</th>
+            <th>Requests</th>
+            <th>Req/sec</th>
+            <th>Avg (ms)</th>
+            <th>p(50) (ms)</th>
+            <th>p(90) (ms)</th>
+            <th>p(95) (ms)</th>
+            <th>p(99) (ms)</th>
+            <th>Max (ms)</th>
+            <th>SLA Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><code>portal_wallet</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>307.9 ms</td>
+              <td>308.3 ms</td>
+              <td>318.0 ms</td>
+              <td>318.8 ms</td>
+              <td>0.0 ms</td>
+              <td>319.6 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>support_categories</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>319.6 ms</td>
+              <td>295.1 ms</td>
+              <td>377.7 ms</td>
+              <td>414.2 ms</td>
+              <td>0.0 ms</td>
+              <td>450.8 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_received_list</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>348.5 ms</td>
+              <td>324.7 ms</td>
+              <td>415.7 ms</td>
+              <td>450.2 ms</td>
+              <td>0.0 ms</td>
+              <td>484.8 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_dispute</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>371.1 ms</td>
+              <td>329.4 ms</td>
+              <td>486.8 ms</td>
+              <td>561.0 ms</td>
+              <td>0.0 ms</td>
+              <td>635.2 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>support_create_ticket</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>350.8 ms</td>
+              <td>354.4 ms</td>
+              <td>365.8 ms</td>
+              <td>368.2 ms</td>
+              <td>0.0 ms</td>
+              <td>370.7 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_create</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>400.3 ms</td>
+              <td>403.9 ms</td>
+              <td>415.7 ms</td>
+              <td>416.3 ms</td>
+              <td>0.0 ms</td>
+              <td>416.8 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>support_faqs</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>298.2 ms</td>
+              <td>300.5 ms</td>
+              <td>310.3 ms</td>
+              <td>312.4 ms</td>
+              <td>0.0 ms</td>
+              <td>314.6 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>dispute_reasons</code></td>
+              <td>6</td>
+              <td>0.2</td>
+              <td>293.4 ms</td>
+              <td>290.9 ms</td>
+              <td>305.6 ms</td>
+              <td>306.6 ms</td>
+              <td>0.0 ms</td>
+              <td>307.5 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>onboard_simulate</code></td>
+              <td>4</td>
+              <td>0.1</td>
+              <td>1209.2 ms</td>
+              <td>1382.4 ms</td>
+              <td>1461.6 ms</td>
+              <td>1462.8 ms</td>
+              <td>0.0 ms</td>
+              <td>1464.1 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_accept</code></td>
+              <td>3</td>
+              <td>0.1</td>
+              <td>323.4 ms</td>
+              <td>317.9 ms</td>
+              <td>336.3 ms</td>
+              <td>338.5 ms</td>
+              <td>0.0 ms</td>
+              <td>340.8 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_decline</code></td>
+              <td>3</td>
+              <td>0.1</td>
+              <td>303.6 ms</td>
+              <td>305.1 ms</td>
+              <td>305.8 ms</td>
+              <td>305.9 ms</td>
+              <td>0.0 ms</td>
+              <td>306.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>wallet_recharge</code></td>
+              <td>2</td>
+              <td>0.1</td>
+              <td>286.2 ms</td>
+              <td>286.2 ms</td>
+              <td>288.3 ms</td>
+              <td>288.5 ms</td>
+              <td>0.0 ms</td>
+              <td>288.8 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>auth_login</code></td>
+              <td>2</td>
+              <td>0.1</td>
+              <td>603.4 ms</td>
+              <td>603.4 ms</td>
+              <td>623.2 ms</td>
+              <td>625.7 ms</td>
+              <td>0.0 ms</td>
+              <td>628.2 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "vettingPassword": "Test@1234",
+  "otp": "733702",
+  "loginUrl": "https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net",
+  "vettingUrl": "https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net/vetting",
+  "uploads": {
+    "additionalFiles": "data/uploads/additional_files.pdf",
+    "businessRegistration": "data/uploads/business_registration.pdf",
+    "generalLiability": "data/uploads/general_liability_insurance.pdf",
+    "identityVerification": "data/uploads/identity_verification.pdf",
+    "selfieVerification": "data/uploads/selfie_verification.pdf",
+    "tradeLicense": "data/uploads/trade_license.pdf",
+    "workersCompensation": "data/uploads/workers_compensation.pdf",
+    "references": "data/uploads/references.pdf",
+    "professionalStandards": "data/uploads/professional_standards.pdf"
+  }
+}

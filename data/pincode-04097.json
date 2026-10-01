@@ -1,0 +1,299 @@
+{
+  "pincode": "04097",
+  "registeredTrades": [
+    "Awnings & Pergolas",
+    "Cabinet Refacing",
+    "Closets",
+    "Concrete Raising & Pump Jack",
+    "Carpet Cleaning",
+    "Countertops — Marble, Granite, Solid Surface",
+    "Custom Remodeling",
+    "Cleaning",
+    "Decks",
+    "Electrical",
+    "Flooring — Carpet, Tile, Hardwood"
+  ],
+  "registeredAccounts": [
+    {
+      "email": "t5650@yopmail.com",
+      "fullName": "Samantha Caldwell",
+      "trade": "Awnings & Pergolas",
+      "companyName": "Paramount Awnings & Pergolas Group Pro LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-10",
+      "pincode": "04097",
+      "vettingCompleted": true
+    },
+    {
+      "email": "t6986@yopmail.com",
+      "fullName": "Benjamin Sterling",
+      "trade": "Cabinet Refacing",
+      "companyName": "Precision Cabinet Refacing Works Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-10",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Decks",
+      "tertiaryTrade": "Glass & Mirror",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 14721",
+          "email": "rep65431@yopmail.com",
+          "phone": "8250514721",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 14722",
+          "email": "rep92712@yopmail.com",
+          "phone": "8250514722",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 90621",
+          "email": "rep16041@yopmail.com",
+          "phone": "8250590621",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t1363@yopmail.com",
+      "fullName": "Matthew Hawthorne",
+      "trade": "Closets",
+      "companyName": "Alliance Closets Solutions Services LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-10",
+      "pincode": "04097",
+      "vettingCompleted": true
+    },
+    {
+      "email": "t4289@yopmail.com",
+      "fullName": "Lauren Donovan",
+      "trade": "Concrete Raising & Pump Jack",
+      "companyName": "Dominion Concrete Raising & Pump Jack Innovations Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-10",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Garage Doors",
+      "tertiaryTrade": "Carpet Cleaning",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 63891",
+          "email": "rep28691@yopmail.com",
+          "phone": "8250563891",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 63892",
+          "email": "rep79742@yopmail.com",
+          "phone": "8250563892",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 63893",
+          "email": "rep34493@yopmail.com",
+          "phone": "8250563893",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t4188@yopmail.com",
+      "fullName": "Ashley Pembroke",
+      "trade": "Carpet Cleaning",
+      "companyName": "Pinnacle Carpet Cleaning Group Pro LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-14",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Flooring — Carpet, Tile, Hardwood",
+      "tertiaryTrade": "Handyman",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 53371",
+          "email": "rep16361@yopmail.com",
+          "phone": "8257913813",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 87971",
+          "email": "rep29311@yopmail.com",
+          "phone": "8256351940",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 87972",
+          "email": "rep67632@yopmail.com",
+          "phone": "8253818699",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t1807@yopmail.com",
+      "fullName": "Rachel Pembroke",
+      "trade": "Countertops — Marble, Granite, Solid Surface",
+      "companyName": "Highland Countertops Builders Group LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-14",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Concrete Raising & Pump Jack",
+      "tertiaryTrade": "Decks",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 53171",
+          "email": "rep90031@yopmail.com",
+          "phone": "8253335864",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 53172",
+          "email": "rep31972@yopmail.com",
+          "phone": "8258753635",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 53173",
+          "email": "rep64093@yopmail.com",
+          "phone": "8253077182",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t3852@yopmail.com",
+      "fullName": "Ashley Calloway",
+      "trade": "Custom Remodeling",
+      "companyName": "Atlas Custom Remodeling Craftsmanship Inc.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-15",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Cleaning",
+      "tertiaryTrade": "Bathroom Remodeling — Custom",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 64641",
+          "email": "rep23431@yopmail.com",
+          "phone": "8253507809",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 64642",
+          "email": "rep87392@yopmail.com",
+          "phone": "8258301618",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 64643",
+          "email": "rep42293@yopmail.com",
+          "phone": "8252564905",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t1423@yopmail.com",
+      "fullName": "Natalie Thackeray",
+      "trade": "Cleaning",
+      "companyName": "Vanguard Cleaning Craftsmanship Corporation",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-15",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Cabinet Refacing",
+      "tertiaryTrade": "Garage Doors",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 55951",
+          "email": "rep99791@yopmail.com",
+          "phone": "8254093323",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 55952",
+          "email": "rep53722@yopmail.com",
+          "phone": "8258886720",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 55953",
+          "email": "rep12593@yopmail.com",
+          "phone": "8259717972",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t7301@yopmail.com",
+      "fullName": "Christopher Bradford",
+      "trade": "Decks",
+      "companyName": "Keystone Decks Services LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-16",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Handyman",
+      "tertiaryTrade": "Bathroom Remodeling — One Day",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 16861",
+          "email": "rep28761@yopmail.com",
+          "phone": "8256586665",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 36712",
+          "email": "rep75112@yopmail.com",
+          "phone": "8259775194",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": false
+    },
+    {
+      "email": "t2073@yopmail.com",
+      "fullName": "Grace Wainwright",
+      "trade": "Electrical",
+      "companyName": "Highland Electrical Craftsmanship Partners LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-23",
+      "pincode": "04097",
+      "vettingCompleted": true
+    },
+    {
+      "email": "t4058@yopmail.com",
+      "fullName": "Christian Ainsworth",
+      "trade": "Flooring — Carpet, Tile, Hardwood",
+      "companyName": "Prestige Flooring Services Partners LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-30",
+      "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000
+    }
+  ]
+}

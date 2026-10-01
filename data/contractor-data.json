@@ -1,0 +1,83 @@
+{
+  "onboarding": {
+    "zipCode": "04097",
+    "primaryTrade": "Bathroom Remodeling — Custom",
+    "fullName": "Sarah Jenkins",
+    "email": "sarah.jenkins@yopmail.com",
+    "phone": "8250575580",
+    "password": "Test@1234",
+    "confirmPassword": "Test@1234"
+  },
+  "company": {
+    "companyName": "Apex Craftsman Solutions LLC",
+    "website": "https://www.apexcraftsman.com",
+    "dbaName": "Apex Craftsman Solutions",
+    "address": "100 Trumbull St, Suite 400, Hartford, CT 06103",
+    "ein": "12-3456789",
+    "yearsInBusiness": "10",
+    "employeeRange": "- 5"
+  },
+  "payment": {
+    "cardNumber": "4000002500003155",
+    "expDate": "12/30",
+    "cvv": "123",
+    "zipCode": "04097"
+  },
+  "auth": {
+    "otp": "733702"
+  },
+  "sampleFirstNames": [
+    "Sarah", "Marcus", "Elena", "David", "Rachel", "James", "Jessica", "Alexander",
+    "Olivia", "Daniel", "Sophia", "Christopher", "Emily", "Michael", "Victoria",
+    "Benjamin", "Hannah", "Jonathan", "Samantha", "Andrew", "Grace", "William",
+    "Ashley", "Nicholas", "Lauren", "Matthew", "Chloe", "Brandon", "Megan", "Tyler",
+    "Natalie", "Gabriel", "Victoria", "Zachary", "Abigail", "Christian", "Leah"
+  ],
+  "sampleLastNames": [
+    "Jenkins", "Vance", "Sterling", "Mercer", "Hawthorne", "Montgomery", "Gallagher",
+    "Reynolds", "Chambers", "Barrett", "Harrington", "Sutherland", "Calloway", "Donovan",
+    "Prescott", "Kensington", "Blackwood", "Sinclair", "Whitmore", "Caldwell", "Bradford",
+    "Winslow", "Fletcher", "Thornton", "Davenport", "Stratford", "Livingston", "Carlisle",
+    "Wilder", "Thackeray", "Ainsworth", "Pembroke", "Wainwright", "Kingsley"
+  ],
+  "companyPrefixes": [
+    "Pinnacle", "Vanguard", "Heritage", "Keystone", "Benchmark", "Prestige", "Cornerstone",
+    "Summit", "Precision", "Titan", "Apex", "Elite", "Mastercraft", "ProCraft", "Signature",
+    "Ironclad", "Paramount", "Alliance", "Highland", "Patriot", "Lighthouse", "Evergreen",
+    "Redwood", "Atlas", "Beacon", "Dominion", "Founders", "Imperial", "Legacy", "Monarch",
+    "Northstar", "Omni", "Palisade", "Quantum", "Reliant", "Solstice", "Triumph", "Unity",
+    "Valor", "Westport", "Zenith", "Ascent", "Bespoke", "Crestview", "First Choice",
+    "Gold Standard", "Horizon", "Integrity", "Liberty", "Meridian"
+  ],
+  "companyDescriptors": [
+    "Solutions", "Services", "Craftsmanship", "Design & Build", "Pro Specialists",
+    "Contracting", "Renovations", "Builders", "Restoration", "Experts", "Masters",
+    "Innovations", "Works", "Group", "Installations"
+  ],
+  "companySuffixes": [
+    "LLC", "Inc.", "Co.", "Group LLC", "Corporation", "Services LLC", "Partners LLC", "Pro LLC"
+  ],
+  "allPrimaryTrades": [
+    "Awnings & Pergolas",
+    "Basement Waterproofing",
+    "Bathroom Remodeling — Custom",
+    "Bathroom Remodeling — One Day",
+    "Cabinet Refacing",
+    "Carpet Cleaning",
+    "Cleaning",
+    "Closets",
+    "Concrete Raising & Pump Jack",
+    "Countertops — Marble, Granite, Solid Surface",
+    "Custom Remodeling",
+    "Decks",
+    "Electrical",
+    "Fence & Gate",
+    "Flooring — Carpet, Tile, Hardwood",
+    "Garage Doors",
+    "Garage Flooring & Finishing",
+    "Generator",
+    "Glass & Mirror",
+    "Handyman"
+  ],
+  "accounts": []
+}

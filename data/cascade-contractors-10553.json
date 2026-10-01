@@ -1,0 +1,44 @@
+{
+  "pincode": "10553",
+  "targetTrade": "Basement Waterproofing",
+  "leadCascadeFlow": [
+    "Referrer (Chloe Harrington) creates and submits a referral lead for Basement Waterproofing in Zip 10553.",
+    "Route delivers lead to Jessica Caldwell (Primary).",
+    "If declined or expired, cascades to Grace Barrett (Secondary).",
+    "If declined or expired, cascades to Victoria Kensington (Tertiary)."
+  ],
+  "contractors": [
+    {
+      "tier": "Referrer",
+      "contractorName": "Chloe Harrington",
+      "email": "t6973@yopmail.com",
+      "company": "Heritage Awnings & Pergolas Restoration Inc.",
+      "tradeConfiguration": "Primary: Awnings & Pergolas",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Primary",
+      "contractorName": "Jessica Caldwell",
+      "email": "t6928@yopmail.com",
+      "company": "Mastercraft Basement Waterproofing Masters Group LLC",
+      "tradeConfiguration": "Primary: Basement Waterproofing",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Secondary",
+      "contractorName": "Grace Barrett",
+      "email": "t8928@yopmail.com",
+      "company": "Valor Bathroom Remodeling Installations Partners LLC",
+      "tradeConfiguration": "Secondary: Basement Waterproofing (Primary: Bathroom Remodeling — Custom)",
+      "status": "Active Seat (Vetted & Funded)"
+    },
+    {
+      "tier": "Tertiary",
+      "contractorName": "Victoria Kensington",
+      "email": "t7388@yopmail.com",
+      "company": "Highland Bathroom Remodeling Design & Build Inc.",
+      "tradeConfiguration": "Tertiary: Basement Waterproofing (Primary: Bathroom Remodeling — One Day)",
+      "status": "Active Seat (Vetted & Funded)"
+    }
+  ]
+}

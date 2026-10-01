@@ -1,0 +1,184 @@
+{
+  "pincode": "03282",
+  "registeredTrades": [
+    "Basement Waterproofing",
+    "Awnings & Pergolas",
+    "Bathroom Remodeling — Custom",
+    "Bathroom Remodeling — One Day",
+    "Cabinet Refacing",
+    "Concrete Raising & Pump Jack",
+    "Carpet Cleaning",
+    "Cleaning",
+    "Closets"
+  ],
+  "registeredAccounts": [
+    {
+      "email": "t6563@yopmail.com",
+      "fullName": "Matthew Jenkins",
+      "trade": "Basement Waterproofing",
+      "companyName": "Elite Basement Waterproofing Solutions Inc.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Closets",
+      "tertiaryTrade": "Bathroom Remodeling — One Day"
+    },
+    {
+      "email": "t8885@yopmail.com",
+      "fullName": "Samantha Harrington",
+      "trade": "Awnings & Pergolas",
+      "companyName": "Evergreen Awnings & Pergolas Renovations Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Glass & Mirror",
+      "tertiaryTrade": "Cleaning"
+    },
+    {
+      "email": "t3129@yopmail.com",
+      "fullName": "Matthew Sutherland",
+      "trade": "Bathroom Remodeling — Custom",
+      "companyName": "Summit Bathroom Remodeling Masters Group LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Glass & Mirror",
+      "tertiaryTrade": "Bathroom Remodeling — One Day"
+    },
+    {
+      "email": "t5801@yopmail.com",
+      "fullName": "Abigail Hawthorne",
+      "trade": "Bathroom Remodeling — One Day",
+      "companyName": "Cornerstone Bathroom Remodeling Services Services LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Decks",
+      "tertiaryTrade": "Custom Remodeling"
+    },
+    {
+      "email": "t4157@yopmail.com",
+      "fullName": "Victoria Blackwood",
+      "trade": "Cabinet Refacing",
+      "companyName": "Quantum Cabinet Refacing Solutions LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Cleaning",
+      "tertiaryTrade": "Closets"
+    },
+    {
+      "email": "t1977@yopmail.com",
+      "fullName": "Olivia Pembroke",
+      "trade": "Concrete Raising & Pump Jack",
+      "companyName": "Reliant Concrete Raising & Pump Jack Restoration Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Generator",
+      "tertiaryTrade": "Handyman"
+    },
+    {
+      "email": "t2864@yopmail.com",
+      "fullName": "Tyler Gallagher",
+      "trade": "Carpet Cleaning",
+      "companyName": "Dominion Carpet Cleaning Innovations Partners LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-07",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Bathroom Remodeling — Custom",
+      "tertiaryTrade": "Bathroom Remodeling — One Day"
+    },
+    {
+      "email": "t6031@yopmail.com",
+      "fullName": "Gabriel Carlisle",
+      "trade": "Cleaning",
+      "companyName": "Mastercraft Cleaning Experts Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-18",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Awnings & Pergolas",
+      "tertiaryTrade": "Concrete Raising & Pump Jack",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 35781",
+          "email": "rep57321@yopmail.com",
+          "phone": "8252242746",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 35782",
+          "email": "rep08702@yopmail.com",
+          "phone": "8256247737",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 35783",
+          "email": "rep67193@yopmail.com",
+          "phone": "8254732203",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    },
+    {
+      "email": "t1229@yopmail.com",
+      "fullName": "Daniel Stratford",
+      "trade": "Closets",
+      "companyName": "Prestige Closets Contracting Inc.",
+      "status": "Active Seat",
+      "registeredAt": "2026-09-21",
+      "pincode": "03282",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Cabinet Refacing",
+      "tertiaryTrade": "Glass & Mirror",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 27401",
+          "email": "rep75001@yopmail.com",
+          "phone": "8255932514",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 27402",
+          "email": "rep28352@yopmail.com",
+          "phone": "8255467832",
+          "status": "Active"
+        },
+        {
+          "fullName": "Rep Member 27403",
+          "email": "rep58593@yopmail.com",
+          "phone": "8254143827",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": true
+    }
+  ]
+}

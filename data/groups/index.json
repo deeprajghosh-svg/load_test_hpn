@@ -1,0 +1,2074 @@
+[
+  {
+    "groupId": 1,
+    "groupName": "Augusta, ME",
+    "state": "ME",
+    "zipCount": 485,
+    "activeContractorCount": 0,
+    "file": "group-1.json"
+  },
+  {
+    "groupId": 2,
+    "groupName": "Concord, NH",
+    "state": "NH",
+    "zipCount": 589,
+    "activeContractorCount": 0,
+    "file": "group-2.json"
+  },
+  {
+    "groupId": 3,
+    "groupName": "Boston Central",
+    "state": "MA",
+    "zipCount": 118,
+    "activeContractorCount": 0,
+    "file": "group-3.json"
+  },
+  {
+    "groupId": 4,
+    "groupName": "Cambridge / Somerville",
+    "state": "MA",
+    "zipCount": 109,
+    "activeContractorCount": 0,
+    "file": "group-4.json"
+  },
+  {
+    "groupId": 5,
+    "groupName": "Worcester County",
+    "state": "MA",
+    "zipCount": 99,
+    "activeContractorCount": 0,
+    "file": "group-5.json"
+  },
+  {
+    "groupId": 6,
+    "groupName": "North Shore / Salem",
+    "state": "MA",
+    "zipCount": 56,
+    "activeContractorCount": 0,
+    "file": "group-6.json"
+  },
+  {
+    "groupId": 7,
+    "groupName": "South Shore / Quincy",
+    "state": "MA",
+    "zipCount": 148,
+    "activeContractorCount": 0,
+    "file": "group-7.json"
+  },
+  {
+    "groupId": 8,
+    "groupName": "Providence, RI",
+    "state": "RI",
+    "zipCount": 90,
+    "activeContractorCount": 0,
+    "file": "group-8.json"
+  },
+  {
+    "groupId": 9,
+    "groupName": "Hartford - North",
+    "state": "CT",
+    "zipCount": 211,
+    "activeContractorCount": 0,
+    "file": "group-9.json"
+  },
+  {
+    "groupId": 10,
+    "groupName": "Hartford - South",
+    "state": "CT",
+    "zipCount": 211,
+    "activeContractorCount": 0,
+    "file": "group-10.json"
+  },
+  {
+    "groupId": 11,
+    "groupName": "Utica, NY",
+    "state": "NY",
+    "zipCount": 498,
+    "activeContractorCount": 0,
+    "file": "group-11.json"
+  },
+  {
+    "groupId": 12,
+    "groupName": "Albany, NY",
+    "state": "MA",
+    "zipCount": 615,
+    "activeContractorCount": 0,
+    "file": "group-12.json"
+  },
+  {
+    "groupId": 13,
+    "groupName": "Manhattan",
+    "state": "NY",
+    "zipCount": 145,
+    "activeContractorCount": 0,
+    "file": "group-13.json"
+  },
+  {
+    "groupId": 14,
+    "groupName": "Brooklyn",
+    "state": "NY",
+    "zipCount": 48,
+    "activeContractorCount": 0,
+    "file": "group-14.json"
+  },
+  {
+    "groupId": 15,
+    "groupName": "Queens",
+    "state": "NY",
+    "zipCount": 78,
+    "activeContractorCount": 0,
+    "file": "group-15.json"
+  },
+  {
+    "groupId": 16,
+    "groupName": "Bronx",
+    "state": "NY",
+    "zipCount": 25,
+    "activeContractorCount": 0,
+    "file": "group-16.json"
+  },
+  {
+    "groupId": 17,
+    "groupName": "Staten Island",
+    "state": "NY",
+    "zipCount": 14,
+    "activeContractorCount": 0,
+    "file": "group-17.json"
+  },
+  {
+    "groupId": 18,
+    "groupName": "Long Island - Nassau",
+    "state": "NY",
+    "zipCount": 89,
+    "activeContractorCount": 0,
+    "file": "group-18.json"
+  },
+  {
+    "groupId": 19,
+    "groupName": "Long Island - Suffolk",
+    "state": "NY",
+    "zipCount": 113,
+    "activeContractorCount": 0,
+    "file": "group-19.json"
+  },
+  {
+    "groupId": 20,
+    "groupName": "Westchester",
+    "state": "NY",
+    "zipCount": 81,
+    "activeContractorCount": 0,
+    "file": "group-20.json"
+  },
+  {
+    "groupId": 21,
+    "groupName": "Hudson Valley / Rockland",
+    "state": "NY",
+    "zipCount": 92,
+    "activeContractorCount": 0,
+    "file": "group-21.json"
+  },
+  {
+    "groupId": 22,
+    "groupName": "Essex County",
+    "state": "NJ",
+    "zipCount": 45,
+    "activeContractorCount": 0,
+    "file": "group-22.json"
+  },
+  {
+    "groupId": 23,
+    "groupName": "Bergen County",
+    "state": "NJ",
+    "zipCount": 71,
+    "activeContractorCount": 0,
+    "file": "group-23.json"
+  },
+  {
+    "groupId": 24,
+    "groupName": "Hudson County",
+    "state": "NJ",
+    "zipCount": 23,
+    "activeContractorCount": 0,
+    "file": "group-24.json"
+  },
+  {
+    "groupId": 25,
+    "groupName": "Passaic County",
+    "state": "NJ",
+    "zipCount": 37,
+    "activeContractorCount": 0,
+    "file": "group-25.json"
+  },
+  {
+    "groupId": 26,
+    "groupName": "Union / Morris",
+    "state": "NJ",
+    "zipCount": 131,
+    "activeContractorCount": 0,
+    "file": "group-26.json"
+  },
+  {
+    "groupId": 27,
+    "groupName": "Scranton, PA",
+    "state": "PA",
+    "zipCount": 369,
+    "activeContractorCount": 0,
+    "file": "group-27.json"
+  },
+  {
+    "groupId": 28,
+    "groupName": "Buffalo - North",
+    "state": "NY",
+    "zipCount": 252,
+    "activeContractorCount": 0,
+    "file": "group-28.json"
+  },
+  {
+    "groupId": 29,
+    "groupName": "Buffalo - South",
+    "state": "NY",
+    "zipCount": 250,
+    "activeContractorCount": 0,
+    "file": "group-29.json"
+  },
+  {
+    "groupId": 30,
+    "groupName": "Trenton - North",
+    "state": "NJ",
+    "zipCount": 208,
+    "activeContractorCount": 0,
+    "file": "group-30.json"
+  },
+  {
+    "groupId": 31,
+    "groupName": "Trenton - South",
+    "state": "NJ",
+    "zipCount": 207,
+    "activeContractorCount": 0,
+    "file": "group-31.json"
+  },
+  {
+    "groupId": 32,
+    "groupName": "Dover, DE",
+    "state": "DE",
+    "zipCount": 218,
+    "activeContractorCount": 0,
+    "file": "group-32.json"
+  },
+  {
+    "groupId": 33,
+    "groupName": "Philadelphia City",
+    "state": "PA",
+    "zipCount": 86,
+    "activeContractorCount": 0,
+    "file": "group-33.json"
+  },
+  {
+    "groupId": 34,
+    "groupName": "Bucks County",
+    "state": "PA",
+    "zipCount": 65,
+    "activeContractorCount": 0,
+    "file": "group-34.json"
+  },
+  {
+    "groupId": 35,
+    "groupName": "Chester County",
+    "state": "PA",
+    "zipCount": 57,
+    "activeContractorCount": 0,
+    "file": "group-35.json"
+  },
+  {
+    "groupId": 36,
+    "groupName": "Montgomery County",
+    "state": "PA",
+    "zipCount": 90,
+    "activeContractorCount": 0,
+    "file": "group-36.json"
+  },
+  {
+    "groupId": 37,
+    "groupName": "Delaware County",
+    "state": "PA",
+    "zipCount": 165,
+    "activeContractorCount": 0,
+    "file": "group-37.json"
+  },
+  {
+    "groupId": 38,
+    "groupName": "Baltimore - North",
+    "state": "MD",
+    "zipCount": 171,
+    "activeContractorCount": 0,
+    "file": "group-38.json"
+  },
+  {
+    "groupId": 39,
+    "groupName": "Baltimore - South",
+    "state": "MD",
+    "zipCount": 170,
+    "activeContractorCount": 0,
+    "file": "group-39.json"
+  },
+  {
+    "groupId": 40,
+    "groupName": "Harrisburg - North",
+    "state": "PA",
+    "zipCount": 278,
+    "activeContractorCount": 0,
+    "file": "group-40.json"
+  },
+  {
+    "groupId": 41,
+    "groupName": "Harrisburg - South",
+    "state": "PA",
+    "zipCount": 278,
+    "activeContractorCount": 0,
+    "file": "group-41.json"
+  },
+  {
+    "groupId": 42,
+    "groupName": "Erie, PA",
+    "state": "PA",
+    "zipCount": 231,
+    "activeContractorCount": 0,
+    "file": "group-42.json"
+  },
+  {
+    "groupId": 43,
+    "groupName": "Washington D.C.",
+    "state": "DC",
+    "zipCount": 300,
+    "activeContractorCount": 0,
+    "file": "group-43.json"
+  },
+  {
+    "groupId": 44,
+    "groupName": "Northern Virginia / Fairfax",
+    "state": "VA",
+    "zipCount": 120,
+    "activeContractorCount": 0,
+    "file": "group-44.json"
+  },
+  {
+    "groupId": 45,
+    "groupName": "Maryland Suburbs / Montgomery",
+    "state": "MD",
+    "zipCount": 77,
+    "activeContractorCount": 0,
+    "file": "group-45.json"
+  },
+  {
+    "groupId": 46,
+    "groupName": "Loudoun / Frederick",
+    "state": "VA",
+    "zipCount": 58,
+    "activeContractorCount": 0,
+    "file": "group-46.json"
+  },
+  {
+    "groupId": 47,
+    "groupName": "Prince George's",
+    "state": "MD",
+    "zipCount": 63,
+    "activeContractorCount": 0,
+    "file": "group-47.json"
+  },
+  {
+    "groupId": 48,
+    "groupName": "Cleveland - North",
+    "state": "OH",
+    "zipCount": 191,
+    "activeContractorCount": 0,
+    "file": "group-48.json"
+  },
+  {
+    "groupId": 49,
+    "groupName": "Cleveland - South",
+    "state": "OH",
+    "zipCount": 191,
+    "activeContractorCount": 0,
+    "file": "group-49.json"
+  },
+  {
+    "groupId": 50,
+    "groupName": "Pittsburgh - North",
+    "state": "PA",
+    "zipCount": 275,
+    "activeContractorCount": 0,
+    "file": "group-50.json"
+  },
+  {
+    "groupId": 51,
+    "groupName": "Pittsburgh - South",
+    "state": "PA",
+    "zipCount": 273,
+    "activeContractorCount": 0,
+    "file": "group-51.json"
+  },
+  {
+    "groupId": 52,
+    "groupName": "Richmond - North",
+    "state": "VA",
+    "zipCount": 200,
+    "activeContractorCount": 0,
+    "file": "group-52.json"
+  },
+  {
+    "groupId": 53,
+    "groupName": "Richmond - South",
+    "state": "VA",
+    "zipCount": 200,
+    "activeContractorCount": 0,
+    "file": "group-53.json"
+  },
+  {
+    "groupId": 54,
+    "groupName": "Harrisonburg, VA",
+    "state": "VA",
+    "zipCount": 111,
+    "activeContractorCount": 0,
+    "file": "group-54.json"
+  },
+  {
+    "groupId": 55,
+    "groupName": "Columbus - North",
+    "state": "OH",
+    "zipCount": 185,
+    "activeContractorCount": 0,
+    "file": "group-55.json"
+  },
+  {
+    "groupId": 56,
+    "groupName": "Columbus - South",
+    "state": "OH",
+    "zipCount": 185,
+    "activeContractorCount": 0,
+    "file": "group-56.json"
+  },
+  {
+    "groupId": 57,
+    "groupName": "Norfolk - North",
+    "state": "VA",
+    "zipCount": 103,
+    "activeContractorCount": 0,
+    "file": "group-57.json"
+  },
+  {
+    "groupId": 58,
+    "groupName": "Norfolk - South",
+    "state": "VA",
+    "zipCount": 103,
+    "activeContractorCount": 0,
+    "file": "group-58.json"
+  },
+  {
+    "groupId": 59,
+    "groupName": "Toledo, OH",
+    "state": "OH",
+    "zipCount": 320,
+    "activeContractorCount": 0,
+    "file": "group-59.json"
+  },
+  {
+    "groupId": 60,
+    "groupName": "Detroit / Wayne",
+    "state": "MI",
+    "zipCount": 107,
+    "activeContractorCount": 0,
+    "file": "group-60.json"
+  },
+  {
+    "groupId": 61,
+    "groupName": "Oakland County",
+    "state": "MI",
+    "zipCount": 87,
+    "activeContractorCount": 0,
+    "file": "group-61.json"
+  },
+  {
+    "groupId": 62,
+    "groupName": "Macomb County",
+    "state": "MI",
+    "zipCount": 41,
+    "activeContractorCount": 0,
+    "file": "group-62.json"
+  },
+  {
+    "groupId": 63,
+    "groupName": "Washtenaw / Ann Arbor",
+    "state": "MI",
+    "zipCount": 20,
+    "activeContractorCount": 0,
+    "file": "group-63.json"
+  },
+  {
+    "groupId": 64,
+    "groupName": "Genesee / Livingston",
+    "state": "MI",
+    "zipCount": 80,
+    "activeContractorCount": 0,
+    "file": "group-64.json"
+  },
+  {
+    "groupId": 65,
+    "groupName": "Charleston, WV",
+    "state": "WV",
+    "zipCount": 851,
+    "activeContractorCount": 0,
+    "file": "group-65.json"
+  },
+  {
+    "groupId": 66,
+    "groupName": "Myrtle Beach, NC",
+    "state": "NC",
+    "zipCount": 265,
+    "activeContractorCount": 0,
+    "file": "group-66.json"
+  },
+  {
+    "groupId": 67,
+    "groupName": "Flint, MI",
+    "state": "MI",
+    "zipCount": 241,
+    "activeContractorCount": 0,
+    "file": "group-67.json"
+  },
+  {
+    "groupId": 68,
+    "groupName": "Raleigh - North",
+    "state": "NC",
+    "zipCount": 247,
+    "activeContractorCount": 0,
+    "file": "group-68.json"
+  },
+  {
+    "groupId": 69,
+    "groupName": "Raleigh - South",
+    "state": "NC",
+    "zipCount": 247,
+    "activeContractorCount": 0,
+    "file": "group-69.json"
+  },
+  {
+    "groupId": 70,
+    "groupName": "Lynchburg, VA",
+    "state": "VA",
+    "zipCount": 157,
+    "activeContractorCount": 0,
+    "file": "group-70.json"
+  },
+  {
+    "groupId": 71,
+    "groupName": "San Diego - North",
+    "state": "CA",
+    "zipCount": 99,
+    "activeContractorCount": 0,
+    "file": "group-71.json"
+  },
+  {
+    "groupId": 72,
+    "groupName": "San Diego - South",
+    "state": "CA",
+    "zipCount": 99,
+    "activeContractorCount": 0,
+    "file": "group-72.json"
+  },
+  {
+    "groupId": 73,
+    "groupName": "West LA / Santa Monica",
+    "state": "CA",
+    "zipCount": 22,
+    "activeContractorCount": 0,
+    "file": "group-73.json"
+  },
+  {
+    "groupId": 74,
+    "groupName": "Central LA / Hollywood",
+    "state": "CA",
+    "zipCount": 14,
+    "activeContractorCount": 0,
+    "file": "group-74.json"
+  },
+  {
+    "groupId": 75,
+    "groupName": "Downtown LA",
+    "state": "CA",
+    "zipCount": 727,
+    "activeContractorCount": 0,
+    "file": "group-75.json"
+  },
+  {
+    "groupId": 76,
+    "groupName": "South LA / Inglewood",
+    "state": "CA",
+    "zipCount": 17,
+    "activeContractorCount": 0,
+    "file": "group-76.json"
+  },
+  {
+    "groupId": 77,
+    "groupName": "South Bay / Long Beach",
+    "state": "CA",
+    "zipCount": 31,
+    "activeContractorCount": 0,
+    "file": "group-77.json"
+  },
+  {
+    "groupId": 78,
+    "groupName": "San Fernando Valley",
+    "state": "CA",
+    "zipCount": 86,
+    "activeContractorCount": 0,
+    "file": "group-78.json"
+  },
+  {
+    "groupId": 79,
+    "groupName": "San Gabriel Valley / Pasadena",
+    "state": "CA",
+    "zipCount": 42,
+    "activeContractorCount": 0,
+    "file": "group-79.json"
+  },
+  {
+    "groupId": 80,
+    "groupName": "East LA / Whittier",
+    "state": "CA",
+    "zipCount": 14,
+    "activeContractorCount": 0,
+    "file": "group-80.json"
+  },
+  {
+    "groupId": 81,
+    "groupName": "Antelope Valley / North County",
+    "state": "CA",
+    "zipCount": 49,
+    "activeContractorCount": 0,
+    "file": "group-81.json"
+  },
+  {
+    "groupId": 82,
+    "groupName": "Santa Barbara, CA",
+    "state": "CA",
+    "zipCount": 122,
+    "activeContractorCount": 0,
+    "file": "group-82.json"
+  },
+  {
+    "groupId": 83,
+    "groupName": "Visalia, CA",
+    "state": "CA",
+    "zipCount": 70,
+    "activeContractorCount": 0,
+    "file": "group-83.json"
+  },
+  {
+    "groupId": 84,
+    "groupName": "Fresno, CA",
+    "state": "CA",
+    "zipCount": 142,
+    "activeContractorCount": 0,
+    "file": "group-84.json"
+  },
+  {
+    "groupId": 85,
+    "groupName": "San Francisco",
+    "state": "CA",
+    "zipCount": 50,
+    "activeContractorCount": 0,
+    "file": "group-85.json"
+  },
+  {
+    "groupId": 86,
+    "groupName": "East Bay / Oakland",
+    "state": "CA",
+    "zipCount": 121,
+    "activeContractorCount": 0,
+    "file": "group-86.json"
+  },
+  {
+    "groupId": 87,
+    "groupName": "South Bay / San Jose",
+    "state": "CA",
+    "zipCount": 112,
+    "activeContractorCount": 0,
+    "file": "group-87.json"
+  },
+  {
+    "groupId": 88,
+    "groupName": "Peninsula / San Mateo",
+    "state": "CA",
+    "zipCount": 38,
+    "activeContractorCount": 0,
+    "file": "group-88.json"
+  },
+  {
+    "groupId": 89,
+    "groupName": "North Bay / Marin",
+    "state": "CA",
+    "zipCount": 176,
+    "activeContractorCount": 0,
+    "file": "group-89.json"
+  },
+  {
+    "groupId": 90,
+    "groupName": "Sacramento - North",
+    "state": "CA",
+    "zipCount": 182,
+    "activeContractorCount": 0,
+    "file": "group-90.json"
+  },
+  {
+    "groupId": 91,
+    "groupName": "Sacramento - South",
+    "state": "CA",
+    "zipCount": 181,
+    "activeContractorCount": 0,
+    "file": "group-91.json"
+  },
+  {
+    "groupId": 92,
+    "groupName": "Redding, CA",
+    "state": "CA",
+    "zipCount": 190,
+    "activeContractorCount": 0,
+    "file": "group-92.json"
+  },
+  {
+    "groupId": 93,
+    "groupName": "Salem, OR",
+    "state": "OR",
+    "zipCount": 315,
+    "activeContractorCount": 0,
+    "file": "group-93.json"
+  },
+  {
+    "groupId": 94,
+    "groupName": "Boise, ID",
+    "state": "ID",
+    "zipCount": 169,
+    "activeContractorCount": 0,
+    "file": "group-94.json"
+  },
+  {
+    "groupId": 95,
+    "groupName": "Kennewick, WA",
+    "state": "WA",
+    "zipCount": 52,
+    "activeContractorCount": 0,
+    "file": "group-95.json"
+  },
+  {
+    "groupId": 96,
+    "groupName": "Olympia, WA",
+    "state": "WA",
+    "zipCount": 137,
+    "activeContractorCount": 0,
+    "file": "group-96.json"
+  },
+  {
+    "groupId": 97,
+    "groupName": "Seattle",
+    "state": "WA",
+    "zipCount": 36,
+    "activeContractorCount": 0,
+    "file": "group-97.json"
+  },
+  {
+    "groupId": 98,
+    "groupName": "Eastside / Bellevue",
+    "state": "WA",
+    "zipCount": 85,
+    "activeContractorCount": 0,
+    "file": "group-98.json"
+  },
+  {
+    "groupId": 99,
+    "groupName": "Tacoma / Pierce",
+    "state": "WA",
+    "zipCount": 77,
+    "activeContractorCount": 0,
+    "file": "group-99.json"
+  },
+  {
+    "groupId": 100,
+    "groupName": "Snohomish / Everett",
+    "state": "WA",
+    "zipCount": 34,
+    "activeContractorCount": 0,
+    "file": "group-100.json"
+  },
+  {
+    "groupId": 101,
+    "groupName": "Kitsap / Olympic",
+    "state": "WA",
+    "zipCount": 102,
+    "activeContractorCount": 0,
+    "file": "group-101.json"
+  },
+  {
+    "groupId": 102,
+    "groupName": "Spokane, WA",
+    "state": "ID",
+    "zipCount": 285,
+    "activeContractorCount": 0,
+    "file": "group-102.json"
+  },
+  {
+    "groupId": 103,
+    "groupName": "Helena, MT",
+    "state": "MT",
+    "zipCount": 272,
+    "activeContractorCount": 0,
+    "file": "group-103.json"
+  },
+  {
+    "groupId": 104,
+    "groupName": "Idaho Falls, ID",
+    "state": "ID",
+    "zipCount": 55,
+    "activeContractorCount": 0,
+    "file": "group-104.json"
+  },
+  {
+    "groupId": 105,
+    "groupName": "Portland - North",
+    "state": "OR",
+    "zipCount": 82,
+    "activeContractorCount": 0,
+    "file": "group-105.json"
+  },
+  {
+    "groupId": 106,
+    "groupName": "Portland - South",
+    "state": "OR",
+    "zipCount": 82,
+    "activeContractorCount": 0,
+    "file": "group-106.json"
+  },
+  {
+    "groupId": 107,
+    "groupName": "Las Vegas - North",
+    "state": "NV",
+    "zipCount": 90,
+    "activeContractorCount": 0,
+    "file": "group-107.json"
+  },
+  {
+    "groupId": 108,
+    "groupName": "Las Vegas - South",
+    "state": "NV",
+    "zipCount": 64,
+    "activeContractorCount": 0,
+    "file": "group-108.json"
+  },
+  {
+    "groupId": 109,
+    "groupName": "Reno, NV",
+    "state": "NV",
+    "zipCount": 100,
+    "activeContractorCount": 0,
+    "file": "group-109.json"
+  },
+  {
+    "groupId": 110,
+    "groupName": "Salt Lake City - North",
+    "state": "UT",
+    "zipCount": 141,
+    "activeContractorCount": 0,
+    "file": "group-110.json"
+  },
+  {
+    "groupId": 111,
+    "groupName": "Salt Lake City - South",
+    "state": "UT",
+    "zipCount": 140,
+    "activeContractorCount": 0,
+    "file": "group-111.json"
+  },
+  {
+    "groupId": 112,
+    "groupName": "St. George, UT",
+    "state": "UT",
+    "zipCount": 63,
+    "activeContractorCount": 0,
+    "file": "group-112.json"
+  },
+  {
+    "groupId": 113,
+    "groupName": "Flagstaff, AZ",
+    "state": "AZ",
+    "zipCount": 148,
+    "activeContractorCount": 0,
+    "file": "group-113.json"
+  },
+  {
+    "groupId": 114,
+    "groupName": "Phoenix",
+    "state": "AZ",
+    "zipCount": 247,
+    "activeContractorCount": 0,
+    "file": "group-114.json"
+  },
+  {
+    "groupId": 115,
+    "groupName": "East Valley / Mesa-Tempe",
+    "state": "AZ",
+    "zipCount": 29,
+    "activeContractorCount": 0,
+    "file": "group-115.json"
+  },
+  {
+    "groupId": 116,
+    "groupName": "Scottsdale / Paradise Valley",
+    "state": "AZ",
+    "zipCount": 18,
+    "activeContractorCount": 0,
+    "file": "group-116.json"
+  },
+  {
+    "groupId": 117,
+    "groupName": "West Valley / Glendale",
+    "state": "AZ",
+    "zipCount": 41,
+    "activeContractorCount": 0,
+    "file": "group-117.json"
+  },
+  {
+    "groupId": 118,
+    "groupName": "Pinal County",
+    "state": "AZ",
+    "zipCount": 42,
+    "activeContractorCount": 0,
+    "file": "group-118.json"
+  },
+  {
+    "groupId": 119,
+    "groupName": "Charleston, SC",
+    "state": "SC",
+    "zipCount": 182,
+    "activeContractorCount": 0,
+    "file": "group-119.json"
+  },
+  {
+    "groupId": 120,
+    "groupName": "Kalamazoo, MI",
+    "state": "IN",
+    "zipCount": 430,
+    "activeContractorCount": 0,
+    "file": "group-120.json"
+  },
+  {
+    "groupId": 121,
+    "groupName": "Cincinnati - North",
+    "state": "OH",
+    "zipCount": 187,
+    "activeContractorCount": 0,
+    "file": "group-121.json"
+  },
+  {
+    "groupId": 122,
+    "groupName": "Cincinnati - South",
+    "state": "KY",
+    "zipCount": 186,
+    "activeContractorCount": 0,
+    "file": "group-122.json"
+  },
+  {
+    "groupId": 123,
+    "groupName": "Grand Rapids - North",
+    "state": "MI",
+    "zipCount": 106,
+    "activeContractorCount": 0,
+    "file": "group-123.json"
+  },
+  {
+    "groupId": 124,
+    "groupName": "Grand Rapids - South",
+    "state": "MI",
+    "zipCount": 106,
+    "activeContractorCount": 0,
+    "file": "group-124.json"
+  },
+  {
+    "groupId": 125,
+    "groupName": "Gary - North",
+    "state": "IN",
+    "zipCount": 40,
+    "activeContractorCount": 0,
+    "file": "group-125.json"
+  },
+  {
+    "groupId": 126,
+    "groupName": "Gary - South",
+    "state": "IN",
+    "zipCount": 39,
+    "activeContractorCount": 0,
+    "file": "group-126.json"
+  },
+  {
+    "groupId": 127,
+    "groupName": "Traverse City, MI",
+    "state": "MI",
+    "zipCount": 130,
+    "activeContractorCount": 0,
+    "file": "group-127.json"
+  },
+  {
+    "groupId": 128,
+    "groupName": "Indianapolis - North",
+    "state": "IN",
+    "zipCount": 192,
+    "activeContractorCount": 0,
+    "file": "group-128.json"
+  },
+  {
+    "groupId": 129,
+    "groupName": "Indianapolis - South",
+    "state": "IN",
+    "zipCount": 182,
+    "activeContractorCount": 0,
+    "file": "group-129.json"
+  },
+  {
+    "groupId": 131,
+    "groupName": "Albuquerque, NM",
+    "state": "NM",
+    "zipCount": 216,
+    "activeContractorCount": 0,
+    "file": "group-131.json"
+  },
+  {
+    "groupId": 132,
+    "groupName": "El Paso, TX",
+    "state": "NM",
+    "zipCount": 255,
+    "activeContractorCount": 0,
+    "file": "group-132.json"
+  },
+  {
+    "groupId": 133,
+    "groupName": "Bristol, VA",
+    "state": "VA",
+    "zipCount": 161,
+    "activeContractorCount": 0,
+    "file": "group-133.json"
+  },
+  {
+    "groupId": 134,
+    "groupName": "Jacksonville - North",
+    "state": "GA",
+    "zipCount": 161,
+    "activeContractorCount": 0,
+    "file": "group-134.json"
+  },
+  {
+    "groupId": 135,
+    "groupName": "Jacksonville - South",
+    "state": "FL",
+    "zipCount": 161,
+    "activeContractorCount": 0,
+    "file": "group-135.json"
+  },
+  {
+    "groupId": 136,
+    "groupName": "Chicago - North Side",
+    "state": "IL",
+    "zipCount": 22,
+    "activeContractorCount": 0,
+    "file": "group-136.json"
+  },
+  {
+    "groupId": 137,
+    "groupName": "Chicago - South Side",
+    "state": "IL",
+    "zipCount": 16,
+    "activeContractorCount": 0,
+    "file": "group-137.json"
+  },
+  {
+    "groupId": 138,
+    "groupName": "Chicago - West / Loop",
+    "state": "IL",
+    "zipCount": 15,
+    "activeContractorCount": 0,
+    "file": "group-138.json"
+  },
+  {
+    "groupId": 139,
+    "groupName": "North Suburbs / Lake County",
+    "state": "IL",
+    "zipCount": 31,
+    "activeContractorCount": 0,
+    "file": "group-139.json"
+  },
+  {
+    "groupId": 140,
+    "groupName": "Northwest Suburbs / Schaumburg",
+    "state": "IL",
+    "zipCount": 180,
+    "activeContractorCount": 0,
+    "file": "group-140.json"
+  },
+  {
+    "groupId": 141,
+    "groupName": "West Suburbs / DuPage",
+    "state": "IL",
+    "zipCount": 51,
+    "activeContractorCount": 0,
+    "file": "group-141.json"
+  },
+  {
+    "groupId": 142,
+    "groupName": "South Suburbs / Will County",
+    "state": "IL",
+    "zipCount": 32,
+    "activeContractorCount": 0,
+    "file": "group-142.json"
+  },
+  {
+    "groupId": 143,
+    "groupName": "Aurora / Naperville",
+    "state": "IL",
+    "zipCount": 64,
+    "activeContractorCount": 0,
+    "file": "group-143.json"
+  },
+  {
+    "groupId": 145,
+    "groupName": "Louisville - North",
+    "state": "IN",
+    "zipCount": 367,
+    "activeContractorCount": 0,
+    "file": "group-145.json"
+  },
+  {
+    "groupId": 146,
+    "groupName": "Louisville - South",
+    "state": "KY",
+    "zipCount": 366,
+    "activeContractorCount": 0,
+    "file": "group-146.json"
+  },
+  {
+    "groupId": 147,
+    "groupName": "Orlando - North",
+    "state": "FL",
+    "zipCount": 162,
+    "activeContractorCount": 0,
+    "file": "group-147.json"
+  },
+  {
+    "groupId": 148,
+    "groupName": "Orlando - South",
+    "state": "FL",
+    "zipCount": 162,
+    "activeContractorCount": 0,
+    "file": "group-148.json"
+  },
+  {
+    "groupId": 149,
+    "groupName": "Charlotte - North",
+    "state": "NC",
+    "zipCount": 144,
+    "activeContractorCount": 0,
+    "file": "group-149.json"
+  },
+  {
+    "groupId": 150,
+    "groupName": "Charlotte - South",
+    "state": "NC",
+    "zipCount": 102,
+    "activeContractorCount": 0,
+    "file": "group-150.json"
+  },
+  {
+    "groupId": 151,
+    "groupName": "Milwaukee - North",
+    "state": "WI",
+    "zipCount": 75,
+    "activeContractorCount": 0,
+    "file": "group-151.json"
+  },
+  {
+    "groupId": 152,
+    "groupName": "Milwaukee - South",
+    "state": "WI",
+    "zipCount": 74,
+    "activeContractorCount": 0,
+    "file": "group-152.json"
+  },
+  {
+    "groupId": 153,
+    "groupName": "Tampa - North",
+    "state": "FL",
+    "zipCount": 189,
+    "activeContractorCount": 0,
+    "file": "group-153.json"
+  },
+  {
+    "groupId": 154,
+    "groupName": "Tampa - South",
+    "state": "FL",
+    "zipCount": 181,
+    "activeContractorCount": 0,
+    "file": "group-154.json"
+  },
+  {
+    "groupId": 155,
+    "groupName": "Columbia, SC",
+    "state": "GA",
+    "zipCount": 199,
+    "activeContractorCount": 0,
+    "file": "group-155.json"
+  },
+  {
+    "groupId": 156,
+    "groupName": "Knoxville - North",
+    "state": "TN",
+    "zipCount": 84,
+    "activeContractorCount": 0,
+    "file": "group-156.json"
+  },
+  {
+    "groupId": 157,
+    "groupName": "Knoxville - South",
+    "state": "TN",
+    "zipCount": 83,
+    "activeContractorCount": 0,
+    "file": "group-157.json"
+  },
+  {
+    "groupId": 158,
+    "groupName": "Champaign, IL",
+    "state": "IL",
+    "zipCount": 178,
+    "activeContractorCount": 0,
+    "file": "group-158.json"
+  },
+  {
+    "groupId": 159,
+    "groupName": "Green Bay, WI",
+    "state": "WI",
+    "zipCount": 344,
+    "activeContractorCount": 0,
+    "file": "group-159.json"
+  },
+  {
+    "groupId": 160,
+    "groupName": "Rhinelander, WI",
+    "state": "MI",
+    "zipCount": 217,
+    "activeContractorCount": 0,
+    "file": "group-160.json"
+  },
+  {
+    "groupId": 161,
+    "groupName": "Miami-Dade",
+    "state": "FL",
+    "zipCount": 128,
+    "activeContractorCount": 0,
+    "file": "group-161.json"
+  },
+  {
+    "groupId": 162,
+    "groupName": "Broward County",
+    "state": "FL",
+    "zipCount": 88,
+    "activeContractorCount": 0,
+    "file": "group-162.json"
+  },
+  {
+    "groupId": 163,
+    "groupName": "Palm Beach County",
+    "state": "FL",
+    "zipCount": 75,
+    "activeContractorCount": 0,
+    "file": "group-163.json"
+  },
+  {
+    "groupId": 164,
+    "groupName": "Florida Keys",
+    "state": "FL",
+    "zipCount": 12,
+    "activeContractorCount": 0,
+    "file": "group-164.json"
+  },
+  {
+    "groupId": 165,
+    "groupName": "Treasure Coast",
+    "state": "FL",
+    "zipCount": 147,
+    "activeContractorCount": 0,
+    "file": "group-165.json"
+  },
+  {
+    "groupId": 166,
+    "groupName": "Tallahassee, FL",
+    "state": "FL",
+    "zipCount": 102,
+    "activeContractorCount": 0,
+    "file": "group-166.json"
+  },
+  {
+    "groupId": 167,
+    "groupName": "Santa Fe, NM",
+    "state": "NM",
+    "zipCount": 115,
+    "activeContractorCount": 0,
+    "file": "group-167.json"
+  },
+  {
+    "groupId": 168,
+    "groupName": "Lubbock, TX",
+    "state": "TX",
+    "zipCount": 202,
+    "activeContractorCount": 0,
+    "file": "group-168.json"
+  },
+  {
+    "groupId": 169,
+    "groupName": "San Angelo, TX",
+    "state": "TX",
+    "zipCount": 172,
+    "activeContractorCount": 0,
+    "file": "group-169.json"
+  },
+  {
+    "groupId": 170,
+    "groupName": "Fort Worth - North",
+    "state": "TX",
+    "zipCount": 94,
+    "activeContractorCount": 0,
+    "file": "group-170.json"
+  },
+  {
+    "groupId": 171,
+    "groupName": "Fort Worth - South",
+    "state": "TX",
+    "zipCount": 55,
+    "activeContractorCount": 0,
+    "file": "group-171.json"
+  },
+  {
+    "groupId": 172,
+    "groupName": "Dallas City",
+    "state": "TX",
+    "zipCount": 438,
+    "activeContractorCount": 0,
+    "file": "group-172.json"
+  },
+  {
+    "groupId": 173,
+    "groupName": "Plano / Frisco",
+    "state": "TX",
+    "zipCount": 33,
+    "activeContractorCount": 0,
+    "file": "group-173.json"
+  },
+  {
+    "groupId": 174,
+    "groupName": "Garland / Mesquite",
+    "state": "TX",
+    "zipCount": 27,
+    "activeContractorCount": 0,
+    "file": "group-174.json"
+  },
+  {
+    "groupId": 175,
+    "groupName": "Irving / Las Colinas",
+    "state": "TX",
+    "zipCount": 39,
+    "activeContractorCount": 0,
+    "file": "group-175.json"
+  },
+  {
+    "groupId": 176,
+    "groupName": "DeSoto / South Dallas",
+    "state": "TX",
+    "zipCount": 76,
+    "activeContractorCount": 0,
+    "file": "group-176.json"
+  },
+  {
+    "groupId": 177,
+    "groupName": "Corpus Christi, TX",
+    "state": "TX",
+    "zipCount": 53,
+    "activeContractorCount": 0,
+    "file": "group-177.json"
+  },
+  {
+    "groupId": 178,
+    "groupName": "Houston Central",
+    "state": "TX",
+    "zipCount": 248,
+    "activeContractorCount": 0,
+    "file": "group-178.json"
+  },
+  {
+    "groupId": 179,
+    "groupName": "NW Houston / Cypress",
+    "state": "TX",
+    "zipCount": 36,
+    "activeContractorCount": 0,
+    "file": "group-179.json"
+  },
+  {
+    "groupId": 180,
+    "groupName": "SW Houston / Sugar Land",
+    "state": "TX",
+    "zipCount": 131,
+    "activeContractorCount": 0,
+    "file": "group-180.json"
+  },
+  {
+    "groupId": 181,
+    "groupName": "Galveston / Bay Area",
+    "state": "TX",
+    "zipCount": 30,
+    "activeContractorCount": 0,
+    "file": "group-181.json"
+  },
+  {
+    "groupId": 182,
+    "groupName": "The Woodlands / Conroe",
+    "state": "TX",
+    "zipCount": 65,
+    "activeContractorCount": 0,
+    "file": "group-182.json"
+  },
+  {
+    "groupId": 183,
+    "groupName": "San Antonio - North",
+    "state": "TX",
+    "zipCount": 167,
+    "activeContractorCount": 0,
+    "file": "group-183.json"
+  },
+  {
+    "groupId": 184,
+    "groupName": "San Antonio - South",
+    "state": "TX",
+    "zipCount": 166,
+    "activeContractorCount": 0,
+    "file": "group-184.json"
+  },
+  {
+    "groupId": 185,
+    "groupName": "Austin - North",
+    "state": "TX",
+    "zipCount": 86,
+    "activeContractorCount": 0,
+    "file": "group-185.json"
+  },
+  {
+    "groupId": 186,
+    "groupName": "Austin - South",
+    "state": "TX",
+    "zipCount": 83,
+    "activeContractorCount": 0,
+    "file": "group-186.json"
+  },
+  {
+    "groupId": 187,
+    "groupName": "Longview, TX",
+    "state": "TX",
+    "zipCount": 238,
+    "activeContractorCount": 0,
+    "file": "group-187.json"
+  },
+  {
+    "groupId": 188,
+    "groupName": "Casper, WY",
+    "state": "WY",
+    "zipCount": 100,
+    "activeContractorCount": 0,
+    "file": "group-188.json"
+  },
+  {
+    "groupId": 189,
+    "groupName": "Greenville - North",
+    "state": "NC",
+    "zipCount": 138,
+    "activeContractorCount": 0,
+    "file": "group-189.json"
+  },
+  {
+    "groupId": 190,
+    "groupName": "Greenville - South",
+    "state": "SC",
+    "zipCount": 137,
+    "activeContractorCount": 0,
+    "file": "group-190.json"
+  },
+  {
+    "groupId": 191,
+    "groupName": "Macon, GA",
+    "state": "GA",
+    "zipCount": 214,
+    "activeContractorCount": 0,
+    "file": "group-191.json"
+  },
+  {
+    "groupId": 192,
+    "groupName": "Evansville, IN",
+    "state": "IN",
+    "zipCount": 350,
+    "activeContractorCount": 0,
+    "file": "group-192.json"
+  },
+  {
+    "groupId": 193,
+    "groupName": "Rockford, IL",
+    "state": "IL",
+    "zipCount": 105,
+    "activeContractorCount": 0,
+    "file": "group-193.json"
+  },
+  {
+    "groupId": 194,
+    "groupName": "Duluth, MN",
+    "state": "MN",
+    "zipCount": 73,
+    "activeContractorCount": 0,
+    "file": "group-194.json"
+  },
+  {
+    "groupId": 195,
+    "groupName": "Madison, WI",
+    "state": "WI",
+    "zipCount": 222,
+    "activeContractorCount": 0,
+    "file": "group-195.json"
+  },
+  {
+    "groupId": 196,
+    "groupName": "Springfield, IL",
+    "state": "IL",
+    "zipCount": 536,
+    "activeContractorCount": 0,
+    "file": "group-196.json"
+  },
+  {
+    "groupId": 197,
+    "groupName": "Nashville - North",
+    "state": "KY",
+    "zipCount": 164,
+    "activeContractorCount": 0,
+    "file": "group-197.json"
+  },
+  {
+    "groupId": 198,
+    "groupName": "Nashville - South",
+    "state": "TN",
+    "zipCount": 163,
+    "activeContractorCount": 0,
+    "file": "group-198.json"
+  },
+  {
+    "groupId": 199,
+    "groupName": "Pensacola, FL",
+    "state": "AL",
+    "zipCount": 145,
+    "activeContractorCount": 0,
+    "file": "group-199.json"
+  },
+  {
+    "groupId": 200,
+    "groupName": "Wausau, WI",
+    "state": "WI",
+    "zipCount": 87,
+    "activeContractorCount": 0,
+    "file": "group-200.json"
+  },
+  {
+    "groupId": 201,
+    "groupName": "St. Louis - North",
+    "state": "MO",
+    "zipCount": 116,
+    "activeContractorCount": 0,
+    "file": "group-201.json"
+  },
+  {
+    "groupId": 202,
+    "groupName": "St. Louis - South",
+    "state": "MO",
+    "zipCount": 102,
+    "activeContractorCount": 0,
+    "file": "group-202.json"
+  },
+  {
+    "groupId": 204,
+    "groupName": "Chattanooga, TN",
+    "state": "GA",
+    "zipCount": 107,
+    "activeContractorCount": 0,
+    "file": "group-204.json"
+  },
+  {
+    "groupId": 205,
+    "groupName": "Minneapolis - North",
+    "state": "MN",
+    "zipCount": 426,
+    "activeContractorCount": 0,
+    "file": "group-205.json"
+  },
+  {
+    "groupId": 206,
+    "groupName": "Minneapolis - South",
+    "state": "MN",
+    "zipCount": 425,
+    "activeContractorCount": 0,
+    "file": "group-206.json"
+  },
+  {
+    "groupId": 207,
+    "groupName": "New Orleans - North",
+    "state": "LA",
+    "zipCount": 169,
+    "activeContractorCount": 0,
+    "file": "group-207.json"
+  },
+  {
+    "groupId": 208,
+    "groupName": "New Orleans - South",
+    "state": "LA",
+    "zipCount": 168,
+    "activeContractorCount": 0,
+    "file": "group-208.json"
+  },
+  {
+    "groupId": 209,
+    "groupName": "Montgomery, AL",
+    "state": "AL",
+    "zipCount": 163,
+    "activeContractorCount": 0,
+    "file": "group-209.json"
+  },
+  {
+    "groupId": 210,
+    "groupName": "Cedar Rapids, IA",
+    "state": "IA",
+    "zipCount": 213,
+    "activeContractorCount": 0,
+    "file": "group-210.json"
+  },
+  {
+    "groupId": 211,
+    "groupName": "Lafayette, LA",
+    "state": "LA",
+    "zipCount": 254,
+    "activeContractorCount": 0,
+    "file": "group-211.json"
+  },
+  {
+    "groupId": 212,
+    "groupName": "Atlanta Central",
+    "state": "GA",
+    "zipCount": 349,
+    "activeContractorCount": 0,
+    "file": "group-212.json"
+  },
+  {
+    "groupId": 213,
+    "groupName": "North Atlanta / Sandy Springs",
+    "state": "GA",
+    "zipCount": 23,
+    "activeContractorCount": 0,
+    "file": "group-213.json"
+  },
+  {
+    "groupId": 214,
+    "groupName": "South Atlanta / Clayton",
+    "state": "GA",
+    "zipCount": 25,
+    "activeContractorCount": 0,
+    "file": "group-214.json"
+  },
+  {
+    "groupId": 215,
+    "groupName": "Cobb County",
+    "state": "GA",
+    "zipCount": 37,
+    "activeContractorCount": 0,
+    "file": "group-215.json"
+  },
+  {
+    "groupId": 216,
+    "groupName": "Gwinnett County",
+    "state": "GA",
+    "zipCount": 47,
+    "activeContractorCount": 0,
+    "file": "group-216.json"
+  },
+  {
+    "groupId": 217,
+    "groupName": "Tulsa, OK",
+    "state": "OK",
+    "zipCount": 212,
+    "activeContractorCount": 0,
+    "file": "group-217.json"
+  },
+  {
+    "groupId": 218,
+    "groupName": "Fargo, ND",
+    "state": "MN",
+    "zipCount": 297,
+    "activeContractorCount": 0,
+    "file": "group-218.json"
+  },
+  {
+    "groupId": 219,
+    "groupName": "Davenport, IA",
+    "state": "IL",
+    "zipCount": 21,
+    "activeContractorCount": 0,
+    "file": "group-219.json"
+  },
+  {
+    "groupId": 220,
+    "groupName": "Cape Girardeau, MO",
+    "state": "IL",
+    "zipCount": 439,
+    "activeContractorCount": 0,
+    "file": "group-220.json"
+  },
+  {
+    "groupId": 221,
+    "groupName": "Huntsville, AL",
+    "state": "AL",
+    "zipCount": 133,
+    "activeContractorCount": 0,
+    "file": "group-221.json"
+  },
+  {
+    "groupId": 222,
+    "groupName": "Grand Junction, CO",
+    "state": "CO",
+    "zipCount": 177,
+    "activeContractorCount": 0,
+    "file": "group-222.json"
+  },
+  {
+    "groupId": 223,
+    "groupName": "Sioux City, IA",
+    "state": "IA",
+    "zipCount": 24,
+    "activeContractorCount": 0,
+    "file": "group-223.json"
+  },
+  {
+    "groupId": 224,
+    "groupName": "Birmingham - North",
+    "state": "AL",
+    "zipCount": 202,
+    "activeContractorCount": 0,
+    "file": "group-224.json"
+  },
+  {
+    "groupId": 225,
+    "groupName": "Birmingham - South",
+    "state": "AL",
+    "zipCount": 200,
+    "activeContractorCount": 0,
+    "file": "group-225.json"
+  },
+  {
+    "groupId": 226,
+    "groupName": "Denver - North",
+    "state": "CO",
+    "zipCount": 152,
+    "activeContractorCount": 0,
+    "file": "group-226.json"
+  },
+  {
+    "groupId": 227,
+    "groupName": "Denver - South",
+    "state": "CO",
+    "zipCount": 152,
+    "activeContractorCount": 0,
+    "file": "group-227.json"
+  },
+  {
+    "groupId": 228,
+    "groupName": "Shreveport, LA",
+    "state": "LA",
+    "zipCount": 128,
+    "activeContractorCount": 0,
+    "file": "group-228.json"
+  },
+  {
+    "groupId": 229,
+    "groupName": "Bismark, ND",
+    "state": "ND",
+    "zipCount": 146,
+    "activeContractorCount": 0,
+    "file": "group-229.json"
+  },
+  {
+    "groupId": 230,
+    "groupName": "Colorado Springs, CO",
+    "state": "CO",
+    "zipCount": 160,
+    "activeContractorCount": 0,
+    "file": "group-230.json"
+  },
+  {
+    "groupId": 231,
+    "groupName": "Tuscaloosa, AL",
+    "state": "AL",
+    "zipCount": 41,
+    "activeContractorCount": 0,
+    "file": "group-231.json"
+  },
+  {
+    "groupId": 232,
+    "groupName": "Cheyenne, WY",
+    "state": "NE",
+    "zipCount": 183,
+    "activeContractorCount": 0,
+    "file": "group-232.json"
+  },
+  {
+    "groupId": 233,
+    "groupName": "Jackson, MS",
+    "state": "MS",
+    "zipCount": 475,
+    "activeContractorCount": 0,
+    "file": "group-233.json"
+  },
+  {
+    "groupId": 234,
+    "groupName": "Jackson, TN",
+    "state": "TN",
+    "zipCount": 112,
+    "activeContractorCount": 0,
+    "file": "group-234.json"
+  },
+  {
+    "groupId": 235,
+    "groupName": "Pierre, SD",
+    "state": "SD",
+    "zipCount": 217,
+    "activeContractorCount": 0,
+    "file": "group-235.json"
+  },
+  {
+    "groupId": 236,
+    "groupName": "Des Moines, IA",
+    "state": "IA",
+    "zipCount": 801,
+    "activeContractorCount": 0,
+    "file": "group-236.json"
+  },
+  {
+    "groupId": 237,
+    "groupName": "Sioux Falls, SD",
+    "state": "SD",
+    "zipCount": 168,
+    "activeContractorCount": 0,
+    "file": "group-237.json"
+  },
+  {
+    "groupId": 238,
+    "groupName": "Memphis - North",
+    "state": "TN",
+    "zipCount": 82,
+    "activeContractorCount": 0,
+    "file": "group-238.json"
+  },
+  {
+    "groupId": 239,
+    "groupName": "Memphis - South",
+    "state": "MS",
+    "zipCount": 80,
+    "activeContractorCount": 0,
+    "file": "group-239.json"
+  },
+  {
+    "groupId": 240,
+    "groupName": "Jefferson City, MO",
+    "state": "MO",
+    "zipCount": 64,
+    "activeContractorCount": 0,
+    "file": "group-240.json"
+  },
+  {
+    "groupId": 241,
+    "groupName": "Omaha, NE",
+    "state": "IA",
+    "zipCount": 257,
+    "activeContractorCount": 0,
+    "file": "group-241.json"
+  },
+  {
+    "groupId": 242,
+    "groupName": "Pine Bluff, AR",
+    "state": "AR",
+    "zipCount": 235,
+    "activeContractorCount": 0,
+    "file": "group-242.json"
+  },
+  {
+    "groupId": 243,
+    "groupName": "Grand Island, NE",
+    "state": "NE",
+    "zipCount": 61,
+    "activeContractorCount": 0,
+    "file": "group-243.json"
+  },
+  {
+    "groupId": 244,
+    "groupName": "Oklahoma City - North",
+    "state": "OK",
+    "zipCount": 276,
+    "activeContractorCount": 0,
+    "file": "group-244.json"
+  },
+  {
+    "groupId": 245,
+    "groupName": "Oklahoma City - South",
+    "state": "OK",
+    "zipCount": 275,
+    "activeContractorCount": 0,
+    "file": "group-245.json"
+  },
+  {
+    "groupId": 246,
+    "groupName": "Fort Smith, OK",
+    "state": "AR",
+    "zipCount": 38,
+    "activeContractorCount": 0,
+    "file": "group-246.json"
+  },
+  {
+    "groupId": 247,
+    "groupName": "Lincoln, NE",
+    "state": "NE",
+    "zipCount": 226,
+    "activeContractorCount": 0,
+    "file": "group-247.json"
+  },
+  {
+    "groupId": 248,
+    "groupName": "Dodge City, KS",
+    "state": "KS",
+    "zipCount": 227,
+    "activeContractorCount": 0,
+    "file": "group-248.json"
+  },
+  {
+    "groupId": 249,
+    "groupName": "Little Rock, AR",
+    "state": "AR",
+    "zipCount": 290,
+    "activeContractorCount": 0,
+    "file": "group-249.json"
+  },
+  {
+    "groupId": 250,
+    "groupName": "Wichita, KS",
+    "state": "KS",
+    "zipCount": 241,
+    "activeContractorCount": 0,
+    "file": "group-250.json"
+  },
+  {
+    "groupId": 251,
+    "groupName": "Jonesboro, AR",
+    "state": "AR",
+    "zipCount": 68,
+    "activeContractorCount": 0,
+    "file": "group-251.json"
+  },
+  {
+    "groupId": 252,
+    "groupName": "Fayetteville, AR",
+    "state": "AR",
+    "zipCount": 74,
+    "activeContractorCount": 0,
+    "file": "group-252.json"
+  },
+  {
+    "groupId": 253,
+    "groupName": "Kansas City - North",
+    "state": "KS",
+    "zipCount": 323,
+    "activeContractorCount": 0,
+    "file": "group-253.json"
+  },
+  {
+    "groupId": 254,
+    "groupName": "Kansas City - South",
+    "state": "KS",
+    "zipCount": 323,
+    "activeContractorCount": 0,
+    "file": "group-254.json"
+  },
+  {
+    "groupId": 255,
+    "groupName": "Springfield, MO",
+    "state": "MO",
+    "zipCount": 273,
+    "activeContractorCount": 0,
+    "file": "group-255.json"
+  },
+  {
+    "groupId": 256,
+    "groupName": "Topeka, KS",
+    "state": "KS",
+    "zipCount": 110,
+    "activeContractorCount": 0,
+    "file": "group-256.json"
+  },
+  {
+    "groupId": 257,
+    "groupName": "Hilo, HI",
+    "state": "HI",
+    "zipCount": 32,
+    "activeContractorCount": 0,
+    "file": "group-257.json"
+  },
+  {
+    "groupId": 258,
+    "groupName": "Anchorage, AK",
+    "state": "AK",
+    "zipCount": 273,
+    "activeContractorCount": 0,
+    "file": "group-258.json"
+  },
+  {
+    "groupId": 259,
+    "groupName": "Honolulu, HI",
+    "state": "HI",
+    "zipCount": 69,
+    "activeContractorCount": 0,
+    "file": "group-259.json"
+  },
+  {
+    "groupId": 260,
+    "groupName": "Kalaheo, HI",
+    "state": "HI",
+    "zipCount": 17,
+    "activeContractorCount": 0,
+    "file": "group-260.json"
+  },
+  {
+    "groupId": 261,
+    "groupName": "Kahului, HI",
+    "state": "HI",
+    "zipCount": 19,
+    "activeContractorCount": 0,
+    "file": "group-261.json"
+  },
+  {
+    "groupId": 262,
+    "groupName": "Billings, MT",
+    "state": "MT",
+    "zipCount": 132,
+    "activeContractorCount": 0,
+    "file": "group-262.json"
+  }
+]
