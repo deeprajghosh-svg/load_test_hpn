@@ -29,7 +29,6 @@
     "test:k6:contractor:spike": "k6 run load-tests/scenarios/contractor-spike-test.js",
     "test:k6:public": "k6 run load-tests/scenarios/public-endpoints.js",
     "test:k6:auth": "k6 run load-tests/scenarios/api-auth-flow.js",
-    "test:k6:influx": "k6 run --out influxdb=http://localhost:8086/k6",
     "test:load:lifecycle:smoke": "VUS=6 DURATION=30s k6 run load-tests/final-load/contractor-lifecycle-load.js",
     "test:load:lifecycle:400": "TARGET_VUS=400 USER_DELAY=10 k6 run load-tests/final-load/contractor-lifecycle-400.js",
     "test:load:lifecycle:500": "TARGET_VUS=500 USER_DELAY=10 k6 run load-tests/final-load/contractor-lifecycle-400.js",

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>HPN 1000 Contractor Lifecycle Load Test (10s Pacing) - Load Test Dashboard</title>
+  <title>HPN 5300 Contractor Lifecycle Load Test – Batch Size: 500 (3s Pacing) - Load Test Dashboard</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -37,8 +37,8 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>🚀 HPN 1000 Contractor Lifecycle Load Test (10s Pacing)</h1>
-      <p style="color: var(--text-muted); margin: 0;">Generated on: Thu, 01 Oct 2026 14:23:51 GMT | Target VUs: <strong>1000</strong></p>
+      <h1>🚀 HPN 5300 Contractor Lifecycle Load Test – Batch Size: 500 (3s Pacing)</h1>
+      <p style="color: var(--text-muted); margin: 0;">Generated on: Fri, 02 Oct 2026 13:48:49 GMT | Target VUs: <strong>2</strong></p>
     </div>
 
     <div class="verdict-banner">
@@ -49,22 +49,22 @@
     <div class="grid">
       <div class="card">
         <div class="kpi-title">Peak Concurrency</div>
-        <div class="kpi-value" style="color: var(--primary);">1000 <span style="font-size: 1rem; color: var(--text-muted);">VUs</span></div>
-        <div class="kpi-sub">Total Iterations: 31864</div>
+        <div class="kpi-value" style="color: var(--primary);">2 <span style="font-size: 1rem; color: var(--text-muted);">VUs</span></div>
+        <div class="kpi-sub">Total Iterations: 2</div>
       </div>
       <div class="card">
         <div class="kpi-title">Throughput (RPS)</div>
-        <div class="kpi-value">166.6 <span style="font-size: 1rem; color: var(--text-muted);">req/s</span></div>
-        <div class="kpi-sub">Total requests: 116786</div>
+        <div class="kpi-value">1.5 <span style="font-size: 1rem; color: var(--text-muted);">req/s</span></div>
+        <div class="kpi-sub">Total requests: 4</div>
       </div>
       <div class="card">
         <div class="kpi-title">Failure Rate</div>
-        <div class="kpi-value" style="color: var(--success);">1.85%</div>
-        <div class="kpi-sub">2156 failed / 114630 passed</div>
+        <div class="kpi-value" style="color: var(--success);">0.00%</div>
+        <div class="kpi-sub">0 failed / 4 passed</div>
       </div>
       <div class="card">
         <div class="kpi-title">p(95) Response Time</div>
-        <div class="kpi-value" style="color: var(--success);">1713.2 <span style="font-size: 1rem; color: var(--text-muted);">ms</span></div>
+        <div class="kpi-value" style="color: var(--success);">1344.4 <span style="font-size: 1rem; color: var(--text-muted);">ms</span></div>
         <div class="kpi-sub">SLA Target: &lt; 3000ms</div>
       </div>
     </div>
@@ -83,25 +83,25 @@
         <tbody>
           <tr>
             <td><strong>Average Latency</strong></td>
-            <td>788.2 ms</td>
+            <td>995.0 ms</td>
             <td>&lt; 1500 ms</td>
             <td><span class="badge badge-pass">PASSED</span></td>
           </tr>
           <tr>
             <td><strong>p(50) (Median)</strong></td>
-            <td>323.2 ms</td>
+            <td>1143.0 ms</td>
             <td>&lt; 1000 ms</td>
-            <td><span class="badge badge-pass">PASSED</span></td>
+            <td><span class="badge badge-fail">FAILED</span></td>
           </tr>
           <tr>
             <td><strong>p(90) Latency</strong></td>
-            <td>628.8 ms</td>
+            <td>1321.6 ms</td>
             <td>&lt; 2000 ms</td>
             <td><span class="badge badge-pass">PASSED</span></td>
           </tr>
           <tr>
             <td><strong>p(95) Latency</strong></td>
-            <td>1713.2 ms</td>
+            <td>1344.4 ms</td>
             <td>&lt; 3000 ms</td>
             <td><span class="badge badge-pass">PASSED</span></td>
           </tr>
@@ -113,7 +113,7 @@
           </tr>
           <tr>
             <td><strong>Max Latency</strong></td>
-            <td>34341.7 ms</td>
+            <td>1367.2 ms</td>
             <td>-</td>
             <td><span class="badge badge-pass">INFORMATIONAL</span></td>
           </tr>
@@ -141,127 +141,103 @@
         <tbody>
           
             <tr>
-              <td><code>support_categories</code></td>
-              <td>7322</td>
-              <td>10.4</td>
-              <td>459.6 ms</td>
-              <td>310.6 ms</td>
-              <td>375.3 ms</td>
-              <td>748.9 ms</td>
+              <td><code>onboard_waitlist</code></td>
+              <td>2</td>
+              <td>0.7</td>
+              <td>698.7 ms</td>
+              <td>698.7 ms</td>
+              <td>996.2 ms</td>
+              <td>1033.4 ms</td>
               <td>0.0 ms</td>
-              <td>13083.7 ms</td>
-              <td><span class="badge badge-pass">PASSED</span></td>
-            </tr>
-            <tr>
-              <td><code>support_faqs</code></td>
-              <td>7312</td>
-              <td>10.4</td>
-              <td>494.5 ms</td>
-              <td>312.0 ms</td>
-              <td>383.8 ms</td>
-              <td>949.0 ms</td>
-              <td>0.0 ms</td>
-              <td>16836.5 ms</td>
-              <td><span class="badge badge-pass">PASSED</span></td>
-            </tr>
-            <tr>
-              <td><code>portal_wallet</code></td>
-              <td>7256</td>
-              <td>10.3</td>
-              <td>624.7 ms</td>
-              <td>324.5 ms</td>
-              <td>421.8 ms</td>
-              <td>984.5 ms</td>
-              <td>0.0 ms</td>
-              <td>24578.3 ms</td>
-              <td><span class="badge badge-pass">PASSED</span></td>
-            </tr>
-            <tr>
-              <td><code>lead_create</code></td>
-              <td>5243</td>
-              <td>7.5</td>
-              <td>773.4 ms</td>
-              <td>386.1 ms</td>
-              <td>566.6 ms</td>
-              <td>1099.3 ms</td>
-              <td>0.0 ms</td>
-              <td>34341.7 ms</td>
-              <td><span class="badge badge-pass">PASSED</span></td>
-            </tr>
-            <tr>
-              <td><code>lead_received_list</code></td>
-              <td>5184</td>
-              <td>7.4</td>
-              <td>677.5 ms</td>
-              <td>333.5 ms</td>
-              <td>468.5 ms</td>
-              <td>1021.1 ms</td>
-              <td>0.0 ms</td>
-              <td>30752.2 ms</td>
-              <td><span class="badge badge-pass">PASSED</span></td>
-            </tr>
-            <tr>
-              <td><code>dispute_reasons</code></td>
-              <td>4366</td>
-              <td>6.2</td>
-              <td>478.4 ms</td>
-              <td>310.9 ms</td>
-              <td>388.0 ms</td>
-              <td>926.3 ms</td>
-              <td>0.0 ms</td>
-              <td>13025.5 ms</td>
+              <td>1070.6 ms</td>
               <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
               <td><code>onboard_simulate</code></td>
-              <td>3455</td>
-              <td>4.9</td>
-              <td>6125.9 ms</td>
-              <td>1896.1 ms</td>
-              <td>16680.0 ms</td>
-              <td>30284.1 ms</td>
+              <td>2</td>
+              <td>0.7</td>
+              <td>1291.3 ms</td>
+              <td>1291.3 ms</td>
+              <td>1352.0 ms</td>
+              <td>1359.6 ms</td>
               <td>0.0 ms</td>
-              <td>31942.3 ms</td>
-              <td><span class="badge badge-fail">FAILED</span></td>
+              <td>1367.2 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
-              <td><code>support_create_ticket</code></td>
-              <td>2917</td>
-              <td>4.2</td>
-              <td>562.4 ms</td>
-              <td>379.8 ms</td>
-              <td>484.2 ms</td>
-              <td>913.1 ms</td>
+              <td><code>lead_received_list</code></td>
+              <td>0</td>
+              <td>0.0</td>
               <td>0.0 ms</td>
-              <td>14812.4 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>portal_wallet</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>support_categories</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
               <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
               <td><code>auth_login</code></td>
-              <td>1296</td>
-              <td>1.8</td>
-              <td>3861.2 ms</td>
-              <td>1073.1 ms</td>
-              <td>13572.1 ms</td>
-              <td>19464.0 ms</td>
+              <td>0</td>
+              <td>0.0</td>
               <td>0.0 ms</td>
-              <td>30001.0 ms</td>
-              <td><span class="badge badge-fail">FAILED</span></td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
-              <td><code>wallet_recharge</code></td>
-              <td>1296</td>
-              <td>1.8</td>
-              <td>2199.6 ms</td>
-              <td>440.3 ms</td>
-              <td>6789.0 ms</td>
-              <td>11523.1 ms</td>
+              <td><code>dispute_reasons</code></td>
+              <td>0</td>
+              <td>0.0</td>
               <td>0.0 ms</td>
-              <td>22253.0 ms</td>
-              <td><span class="badge badge-fail">FAILED</span></td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
-              <td><code>lead_accept</code></td>
+              <td><code>support_faqs</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_dispute</code></td>
               <td>0</td>
               <td>0.0</td>
               <td>0.0 ms</td>
@@ -285,7 +261,43 @@
               <td><span class="badge badge-pass">PASSED</span></td>
             </tr>
             <tr>
-              <td><code>lead_dispute</code></td>
+              <td><code>lead_create</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>wallet_recharge</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>lead_accept</code></td>
+              <td>0</td>
+              <td>0.0</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td>0.0 ms</td>
+              <td><span class="badge badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><code>support_create_ticket</code></td>
               <td>0</td>
               <td>0.0</td>
               <td>0.0 ms</td>
