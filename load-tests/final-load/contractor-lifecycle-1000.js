@@ -73,6 +73,21 @@ function hit(tag) {
   if (counters[tag]) counters[tag].add(1);
 }
 
+function extractList(res) {
+  try {
+    const b = res.json();
+    if (!b) return [];
+    if (Array.isArray(b)) return b;
+    if (Array.isArray(b.data)) return b.data;
+    if (Array.isArray(b.data?.data)) return b.data.data;
+    if (Array.isArray(b.data?.items)) return b.data.items;
+    if (Array.isArray(b.items)) return b.items;
+    return [];
+  } catch (_) {
+    return [];
+  }
+}
+
 // Persistent VU Memory Map
 const vuSessions = {};
 
@@ -286,52 +301,54 @@ export default function () {
     'GET Received leads list responded 200': (r) => r.status === 200,
   });
 
-  const receivedItems = receivedRes.json()?.data?.items || receivedRes.json()?.data || [];
-  const leadToProcessId = (Array.isArray(receivedItems) && receivedItems.length > 0)
+  const receivedItems = extractList(receivedRes);
+  const leadToProcessId = receivedItems.length > 0
     ? (receivedItems[0].id || receivedItems[0].leadId)
-    : (s.lastCreatedLeadId || createdId || 1);
+    : null;
 
   // 3. ACCEPT LEAD (POST API) or DECLINE LEAD (POST API)
   // Alternates deterministically so BOTH Accept and Decline are executed in every run
   const shouldAccept = (__VU + __ITER) % 2 === 0;
-  if (shouldAccept) {
-    const acceptRes = http.post(
-      `${BASE_URL}/v1/company/lead/${leadToProcessId}/accept`,
-      JSON.stringify({ companyId: s.companyId }),
-      {
-        headers: authHeaders,
-        tags: { type: 'lead_accept' },
-        responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+  if (leadToProcessId) {
+    if (shouldAccept) {
+      const acceptRes = http.post(
+        `${BASE_URL}/v1/company/lead/${leadToProcessId}/accept`,
+        JSON.stringify({ companyId: s.companyId }),
+        {
+          headers: authHeaders,
+          tags: { type: 'lead_accept' },
+          responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+        }
+      );
+      hit('lead_accept');
+
+      check(acceptRes, {
+        'Accept lead responded (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
+      });
+
+      if ([200, 201].includes(acceptRes.status)) {
+        s.lastAcceptedLeadId = leadToProcessId;
+        console.log(`🤝 [VU ${__VU}] Accepted Lead #${leadToProcessId} by Company #${s.companyId}`);
       }
-    );
-    hit('lead_accept');
+    } else {
+      const declineRes = http.post(
+        `${BASE_URL}/v1/company/lead/${leadToProcessId}/decline`,
+        JSON.stringify({ companyId: s.companyId, reason: 'Not available for this job right now' }),
+        {
+          headers: authHeaders,
+          tags: { type: 'lead_decline' },
+          responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+        }
+      );
+      hit('lead_decline');
 
-    check(acceptRes, {
-      'Accept lead responded (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
-    });
+      check(declineRes, {
+        'Decline lead responded (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
+      });
 
-    if ([200, 201].includes(acceptRes.status)) {
-      s.lastAcceptedLeadId = leadToProcessId;
-      console.log(`🤝 [VU ${__VU}] Accepted Lead #${leadToProcessId} by Company #${s.companyId}`);
-    }
-  } else {
-    const declineRes = http.post(
-      `${BASE_URL}/v1/company/lead/${leadToProcessId}/decline`,
-      JSON.stringify({ companyId: s.companyId, reason: 'Load test decline' }),
-      {
-        headers: authHeaders,
-        tags: { type: 'lead_decline' },
-        responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+      if ([200, 201].includes(declineRes.status)) {
+        console.log(`❌ [VU ${__VU}] Declined Lead #${leadToProcessId} by Company #${s.companyId}`);
       }
-    );
-    hit('lead_decline');
-
-    check(declineRes, {
-      'Decline lead responded (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
-    });
-
-    if ([200, 201].includes(declineRes.status)) {
-      console.log(`❌ [VU ${__VU}] Declined Lead #${leadToProcessId} by Company #${s.companyId}`);
     }
   }
 
@@ -358,34 +375,37 @@ export default function () {
   });
 
   // 6. DISPUTE AN ACCEPTED LEAD (PATCH API)
-  const acceptedItems = acceptedRes.json()?.data?.items || acceptedRes.json()?.data || [];
-  const leadToDisputeId = s.lastAcceptedLeadId || (Array.isArray(acceptedItems) && acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : (s.lastCreatedLeadId || createdId || 1));
+  const acceptedItems = extractList(acceptedRes);
+  const leadToDisputeId = s.lastAcceptedLeadId ||
+    (acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : null);
 
-  const disputePayload = JSON.stringify({
-    companyId: s.companyId,
-    status: 'DISPUTED',
-    description: 'Invalid phone', // <= 20 chars
-    reasonId: 1,
-  });
+  if (leadToDisputeId) {
+    const disputePayload = JSON.stringify({
+      companyId: s.companyId,
+      status: 'DISPUTED',
+      description: 'Invalid phone', // <= 20 chars
+      reasonId: 1,
+    });
 
-  const disputeRes = http.patch(
-    `${BASE_URL}/v1/company/lead/${leadToDisputeId}/status`,
-    disputePayload,
-    {
-      headers: authHeaders,
-      tags: { type: 'lead_dispute' },
-      responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+    const disputeRes = http.patch(
+      `${BASE_URL}/v1/company/lead/${leadToDisputeId}/status`,
+      disputePayload,
+      {
+        headers: authHeaders,
+        tags: { type: 'lead_dispute' },
+        responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409),
+      }
+    );
+    hit('lead_dispute');
+
+    check(disputeRes, {
+      'Dispute lead handled (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
+    });
+
+    if ([200, 201].includes(disputeRes.status)) {
+      console.log(`⚖️ [VU ${__VU}] Disputed Lead #${leadToDisputeId} by Company #${s.companyId}`);
+      s.lastAcceptedLeadId = null;
     }
-  );
-  hit('lead_dispute');
-
-  check(disputeRes, {
-    'Dispute lead handled (200/201/4xx)': (r) => [200, 201, 400, 403, 404, 409].includes(r.status),
-  });
-
-  if ([200, 201].includes(disputeRes.status)) {
-    console.log(`⚖️ [VU ${__VU}] Disputed Lead #${leadToDisputeId} by Company #${s.companyId}`);
-    s.lastAcceptedLeadId = null;
   }
 
   // 7. CHECK CREATED LEADS (GET API)

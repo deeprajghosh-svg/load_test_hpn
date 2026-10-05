@@ -72,6 +72,7 @@ export const options = {
     'http_req_duration{type:support_faqs}': ['p(95)<2500'],
     'http_req_duration{type:portal_wallet}': ['p(95)<2500'],
     'http_req_duration{type:onboard_waitlist}': ['p(95)<3000'],
+    'http_req_duration{type:profile_update_trades}': ['p(95)<3000'],
   },
 };
 
@@ -101,10 +102,26 @@ const counters = {
   portal_notifications: new Counter('req_portal_notifications'),
   portal_profile: new Counter('req_portal_profile'),
   portal_hours: new Counter('req_portal_hours'),
+  profile_update_trades: new Counter('req_profile_update_trades'),
 };
 
 function hit(tag) {
   if (counters[tag]) counters[tag].add(1);
+}
+
+function extractList(res) {
+  try {
+    const b = res.json();
+    if (!b) return [];
+    if (Array.isArray(b)) return b;
+    if (Array.isArray(b.data)) return b.data;
+    if (Array.isArray(b.data?.data)) return b.data.data;
+    if (Array.isArray(b.data?.items)) return b.data.items;
+    if (Array.isArray(b.items)) return b.items;
+    return [];
+  } catch (_) {
+    return [];
+  }
 }
 
 // Persistent VU Memory Map
@@ -305,6 +322,35 @@ export default function () {
         if (authBody.company && authBody.company[0]) {
           s.companyId = s.companyId || authBody.company[0].id;
         }
+
+        // 4. Update Secondary & Tertiary Trades so leads can cascade properly
+        if (s.token && s.companyId) {
+          const secondaryTradeId = (s.tradeId % 20) + 1;
+          const tertiaryTradeId = ((s.tradeId + 1) % 20) + 1;
+          const tradesPayload = JSON.stringify({
+            companyId: s.companyId,
+            secondaryTradeId,
+            tertiaryTradeId,
+          });
+
+          const tradesRes = http.patch(
+            `${BASE_URL}/v1/company/profile/update-secondary-tertiary-trade`,
+            tradesPayload,
+            {
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${s.token}`,
+              },
+              tags: { type: 'profile_update_trades' },
+              timeout: '30s',
+            }
+          );
+          hit('profile_update_trades');
+          check(tradesRes, {
+            'Update secondary/tertiary trades responded 200': (r) => r.status === 200,
+          });
+          console.log(`🛠️ [Active: ${getActiveUsers()}] [VU ${__VU}] Set Trades: Primary #${s.tradeId}, Sec #${secondaryTradeId}, Tert #${tertiaryTradeId}`);
+        }
       }
     }
 
@@ -354,8 +400,8 @@ export default function () {
   hit('lead_received_list');
   check(receivedRes, { 'GET Received leads list responded 200': (r) => r.status === 200 });
 
-  const receivedItems = receivedRes.json()?.data?.items || receivedRes.json()?.data || [];
-  const hasReceivedLeads = Array.isArray(receivedItems) && receivedItems.length > 0;
+  const receivedItems = extractList(receivedRes);
+  const hasReceivedLeads = receivedItems.length > 0;
   const leadToProcessId = hasReceivedLeads ? (receivedItems[0].id || receivedItems[0].leadId) : null;
   if (hasReceivedLeads) s.lastReceivedLeadId = leadToProcessId;
   console.log(`📥 [Active: ${getActiveUsers()}] [VU ${__VU}] Received Leads: ${receivedItems.length} | ${hasReceivedLeads ? 'will act on #' + leadToProcessId : 'none yet'}`);
@@ -368,7 +414,7 @@ export default function () {
       groupId: s.groupId,
       tradeId: s.tradeId,
       referToCompanyId: targetReferCompanyId,
-      urgency: rand() < 0.3 ? 'URGENT' : 'NORMAL',
+      urgency: rand() < 0.3 ? 'URGENT' : 'STANDARD',
       firstName: 'LoadTest',
       lastName: `Customer-VU${__VU}-${Date.now() % 10000}`,
       email: `customer_5300_${__VU}_${Date.now() % 10000}@yopmail.com`,
@@ -413,7 +459,7 @@ export default function () {
     } else {
       const declineRes = http.post(
         `${BASE_URL}/v1/company/lead/${leadToProcessId}/decline`,
-        JSON.stringify({ companyId: s.companyId, reason: 'Not available in this area' }),
+        JSON.stringify({ companyId: s.companyId, reason: 'Not available for this job right now' }),
         { headers: authHeaders, tags: { type: 'lead_decline' }, responseCallback: http.expectedStatuses(200, 201, 400, 403, 404, 409) }
       );
       hit('lead_decline');
@@ -431,13 +477,13 @@ export default function () {
   );
   hit('lead_accepted_list');
   check(acceptedRes, { 'GET Accepted leads list responded 200': (r) => r.status === 200 });
-  const acceptedItems = acceptedRes.json()?.data?.items || acceptedRes.json()?.data || [];
-  console.log(`📋 [Active: ${getActiveUsers()}] [VU ${__VU}] Accepted Leads: ${Array.isArray(acceptedItems) ? acceptedItems.length : 0}`);
+  const acceptedItems = extractList(acceptedRes);
+  console.log(`📋 [Active: ${getActiveUsers()}] [VU ${__VU}] Accepted Leads: ${acceptedItems.length}`);
   think(1, 3);
 
   // ── 5. RARE (10%): Dispute a previously accepted lead ──
   const leadToDisputeId = s.lastAcceptedLeadId ||
-    (Array.isArray(acceptedItems) && acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : null);
+    (acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : null);
 
   if (leadToDisputeId && rand() < 0.10) {
     // Fetch dispute reasons first (realistic UX — user reads reasons before disputing)
@@ -468,6 +514,7 @@ export default function () {
     );
     hit('lead_created_list');
     check(createdRes, { 'GET Created leads list responded 200': (r) => r.status === 200 });
+    const createdItems = extractList(createdRes);
     think(1, 3);
   }
 

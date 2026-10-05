@@ -105,6 +105,21 @@ function hit(tag) {
   if (counters[tag]) counters[tag].add(1);
 }
 
+function extractList(res) {
+  try {
+    const b = res.json();
+    if (!b) return [];
+    if (Array.isArray(b)) return b;
+    if (Array.isArray(b.data)) return b.data;
+    if (Array.isArray(b.data?.data)) return b.data.data;
+    if (Array.isArray(b.data?.items)) return b.data.items;
+    if (Array.isArray(b.items)) return b.items;
+    return [];
+  } catch (_) {
+    return [];
+  }
+}
+
 // Persistent VU Memory Map
 const vuSessions = {};
 
@@ -349,8 +364,8 @@ export default function () {
     'GET Received leads list responded 200': (r) => r.status === 200,
   });
 
-  const receivedItems = receivedRes.json()?.data?.items || receivedRes.json()?.data || [];
-  const hasReceivedLeads = Array.isArray(receivedItems) && receivedItems.length > 0;
+  const receivedItems = extractList(receivedRes);
+  const hasReceivedLeads = receivedItems.length > 0;
   // Only use leads actually referred TO this company — never own created leads
   const leadToProcessId = hasReceivedLeads ? (receivedItems[0].id || receivedItems[0].leadId) : null;
   if (hasReceivedLeads) s.lastReceivedLeadId = leadToProcessId;
@@ -384,7 +399,7 @@ export default function () {
     } else {
       const declineRes = http.post(
         `${BASE_URL}/v1/company/lead/${leadToProcessId}/decline`,
-        JSON.stringify({ companyId: s.companyId, reason: 'Load test decline' }),
+        JSON.stringify({ companyId: s.companyId, reason: 'Not available for this job right now' }),
         {
           headers: authHeaders,
           tags: { type: 'lead_decline' },
@@ -418,8 +433,8 @@ export default function () {
     'GET Accepted leads list responded 200': (r) => r.status === 200,
   });
 
-  const acceptedItems = acceptedRes.json()?.data?.items || acceptedRes.json()?.data || [];
-  console.log(`📋 [Active Users: ${getActiveUsers()}] [VU ${__VU}] GET Accepted Leads: ${Array.isArray(acceptedItems) ? acceptedItems.length : 0} items (HTTP ${acceptedRes.status})`);
+  const acceptedItems = extractList(acceptedRes);
+  console.log(`📋 [Active Users: ${getActiveUsers()}] [VU ${__VU}] GET Accepted Leads: ${acceptedItems.length} items (HTTP ${acceptedRes.status})`);
 
   // 5. QUERY DISPUTE REASONS (GET API)
   const disputeReasonsRes = http.get(`${BASE_URL}/v1/dispute-reasons`, {
@@ -435,7 +450,7 @@ export default function () {
 
   // 6. DISPUTE AN ACCEPTED LEAD (PATCH API) — only when a previously accepted lead exists
   const leadToDisputeId = s.lastAcceptedLeadId ||
-    (Array.isArray(acceptedItems) && acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : null);
+    (acceptedItems.length > 0 ? (acceptedItems[0].id || acceptedItems[0].leadId) : null);
 
   if (leadToDisputeId) {
     const disputePayload = JSON.stringify({
@@ -481,8 +496,8 @@ export default function () {
     'GET Created leads list responded 200': (r) => r.status === 200,
   });
 
-  const createdItems = createdRes.json()?.data?.items || createdRes.json()?.data || [];
-  console.log(`📤 [Active Users: ${getActiveUsers()}] [VU ${__VU}] GET Created Leads: ${Array.isArray(createdItems) ? createdItems.length : 0} items (HTTP ${createdRes.status})`);
+  const createdItems = extractList(createdRes);
+  console.log(`📤 [Active Users: ${getActiveUsers()}] [VU ${__VU}] GET Created Leads: ${createdItems.length} items (HTTP ${createdRes.status})`);
 
   // ---------------------------------------------------------------------------
   // Workstream 2: Support Operations & Raise Ticket (GET & POST APIs)
