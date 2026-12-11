@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 import * as dotenv from 'dotenv';
 
 dotenv.config();
@@ -15,7 +15,7 @@ export default defineConfig({
   ],
   use: {
     headless: false,
-    baseURL: process.env.CONTRACTOR_URL || 'https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net',
+    baseURL: process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

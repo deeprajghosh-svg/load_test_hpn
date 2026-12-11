@@ -11,7 +11,7 @@ export interface AuthResponse {
 export class LeadApiHelper {
   private baseUrl: string;
 
-  constructor(baseUrl: string = process.env.BASE_URL || 'https://backend-api-a5c3evhccbhqbsfj.a03.azurefd.net') {
+  constructor(baseUrl: string = process.env.BASE_URL || 'https://weavers-demo-f7d2avbwgffyashh.eastus2-01.azurewebsites.net') {
     this.baseUrl = baseUrl;
   }
 
@@ -230,31 +230,6 @@ export class LeadApiHelper {
     } else {
       console.log(`  ✅ Lead ID #${leadId} marked as DISPUTED: ${JSON.stringify(body)}`);
     }
-    return { status: res.status(), body };
-  }
-
-  /**
-   * Complete a lead via Admin complete API (PATCH /v1/admin/lead/{leadId}/complete)
-   */
-  async completeLeadAsAdmin(
-    apiContext: APIRequestContext,
-    adminToken: string,
-    leadId: number | string,
-    statusNote: string = 'Completed by admin'
-  ): Promise<{ status: number; body: any }> {
-    console.log(`\n🏁 [API Admin] Completing lead ID #${leadId} via /v1/admin/lead/${leadId}/complete...`);
-    const res = await apiContext.patch(`${this.baseUrl}/v1/admin/lead/${leadId}/complete`, {
-      headers: {
-        Authorization: `Bearer ${adminToken}`,
-        'Content-Type': 'application/json',
-      },
-      data: {
-        status: 'COMPLETED',
-        statusNote,
-      },
-    });
-
-    const body = await res.json().catch(() => ({}));
     return { status: res.status(), body };
   }
 

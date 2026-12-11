@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './base.page';
+import { attachGuerrillaInbox, checkGuerrillaInbox, waitForOtpFromGuerrillaMail } from '../utils/guerrilla-mail';
 
 export class AdminApprovalPage extends BasePage {
   readonly emailInput: Locator;
@@ -27,13 +28,36 @@ export class AdminApprovalPage extends BasePage {
 
   /** Log in to Admin Portal with Email, Password and OTP */
   async login(url: string, email: string, pass: string, otpCode: string = '733702'): Promise<void> {
+    const isGuerrilla = /sharklasers\.com|guerrillamail/i.test(email);
+    let activeSidToken = '';
+    let excludeMailIds = new Set<string>();
+
+    if (isGuerrilla) {
+      const inbox = await attachGuerrillaInbox(email);
+      activeSidToken = inbox.sidToken;
+      const existing = await checkGuerrillaInbox(activeSidToken).catch(() => []);
+      excludeMailIds = new Set(existing.map((m) => String(m.mail_id)));
+    }
+
     await this.page.goto(url, { waitUntil: 'domcontentloaded' });
     await this.emailInput.fill(email);
     await this.passwordInput.fill(pass);
     await this.signInBtn.click();
 
+    let resolvedOtp = otpCode;
+    if (isGuerrilla && activeSidToken) {
+      console.log(`📧 Waiting for Admin OTP email in Guerrilla Mail (${email})...`);
+      const { otp } = await waitForOtpFromGuerrillaMail(activeSidToken, {
+        timeoutMs: 60000,
+        pollIntervalMs: 3000,
+        excludeMailIds,
+      });
+      resolvedOtp = otp;
+      console.log(`🔑 Received Admin OTP from Guerrilla Mail: ${resolvedOtp}`);
+    }
+
     // Fill 6 OTP digits
-    const digits = otpCode.split('');
+    const digits = resolvedOtp.split('');
     for (let i = 0; i < digits.length; i++) {
       const digitInput = this.page.getByRole('textbox', { name: `Digit ${i + 1}` });
       await digitInput.fill(digits[i]);

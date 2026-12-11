@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
+import { attachGuerrillaInbox, checkGuerrillaInbox, createGuerrillaInbox, waitForOtpFromGuerrillaMail } from '../../utils/guerrilla-mail';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -9,8 +10,6 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
     loginPage,
     contractorVettingPage,
     adminApprovalPage,
-    contractorSettingsPage,
-    billingPage,
     teamPage,
     page,
   }) => {
@@ -34,9 +33,31 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
       );
     }
 
-    const { email, trade, fullName, companyName, pincode } = account;
+    const { email, trade, fullName, companyName, pincode, guerrillaSidToken } = account;
     const password = vettingData.vettingPassword;
     const zipCode = pincode || '03282';
+
+    const isGuerrilla = Boolean(guerrillaSidToken) || /guerrillamail/i.test(email);
+
+    const loginContractor = async () => {
+      if (isGuerrilla) {
+        const inbox = await attachGuerrillaInbox(email);
+        const activeSidToken = inbox.sidToken;
+        const existing = await checkGuerrillaInbox(activeSidToken).catch(() => []);
+        const excludeMailIds = new Set(existing.map((m) => String(m.mail_id)));
+        await loginPage.fillCredentials(email, password);
+        console.log(`📧 Waiting for OTP email in Guerrilla Mail (${email})...`);
+        const { otp } = await waitForOtpFromGuerrillaMail(activeSidToken, {
+          timeoutMs: 60000,
+          pollIntervalMs: 3000,
+          excludeMailIds,
+        });
+        console.log(`🔑 Received OTP from Guerrilla Mail: ${otp}`);
+        await loginPage.fillOtp(otp);
+      } else {
+        await loginPage.loginWithOtp(email, password, vettingData.otp);
+      }
+    };
 
     console.log(`\n🔐 Logging in as contractor: ${email} (trade: "${trade}")`);
 
@@ -46,10 +67,10 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
     console.log('==================================================');
 
     await contractorVettingPage.page.goto(vettingData.loginUrl, { waitUntil: 'domcontentloaded' });
-    await loginPage.loginWithOtp(email, password, vettingData.otp);
+    await loginContractor();
 
-    await contractorVettingPage.page.waitForURL((url) => !url.pathname.includes('login') && !url.pathname.includes('sign_in'), {
-      timeout: 15000,
+    await contractorVettingPage.page.waitForURL((url) => !url.pathname.includes('login') && !url.pathname.includes('sign_in') && !url.pathname.includes('otp'), {
+      timeout: 25000,
     });
     await contractorVettingPage.page.waitForTimeout(2000);
 
@@ -131,7 +152,7 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
     console.log(`\n🔐 Fresh contractor login to fund wallet for: ${email}`);
     await page.context().clearCookies();
     await page.goto(vettingData.loginUrl.replace('/contractor/login', '/sign_in'), { waitUntil: 'domcontentloaded' });
-    await loginPage.loginWithOtp(email, password, vettingData.otp);
+    await loginContractor();
 
     await page.waitForURL((url) => !url.pathname.includes('login') && !url.pathname.includes('sign_in') && !url.pathname.includes('otp'), {
       timeout: 25000,
@@ -146,7 +167,8 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
     if (await billingLink.isVisible({ timeout: 5000 }).catch(() => false)) {
       await billingLink.click();
     } else {
-      await page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/billing', { waitUntil: 'domcontentloaded' });
+      const contractorBaseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+      await page.goto(`${contractorBaseUrl}/billing`, { waitUntil: 'domcontentloaded' });
     }
     await page.waitForTimeout(2500);
 
@@ -205,7 +227,8 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
     console.log('==================================================');
 
     console.log(`\n⚙️ Navigating to Settings to update secondary/tertiary trades...`);
-    await page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/settings', { waitUntil: 'domcontentloaded' });
+    const contractorBaseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+    await page.goto(`${contractorBaseUrl}/settings`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1500);
 
     const tradeInfoTab = page.getByRole('tab', { name: 'Trade Information' })
@@ -346,13 +369,13 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
         }
 
         const rep5 = `${base4}${i}`; // 5 digits
-        const uniqueSuffix = Date.now().toString().slice(-4);
+        const repInbox = await createGuerrillaInbox();
         const exchange = Math.floor(200 + Math.random() * 799);
         const subscriber = Math.floor(1000 + Math.random() * 9000);
         const repDetails = {
           seatName: account.groupName || 'Westchester',
           fullName: `Rep Member ${rep5}`,
-          email: `rep${uniqueSuffix}${i}@yopmail.com`,
+          email: repInbox.email,
           phone: `825${exchange}${subscriber}`, // Exactly 10 digits with valid NANP exchange code (200-998)
         };
 
@@ -367,12 +390,12 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
         await teamPage.verifyPendingStatus(repDetails.email);
         console.log(`  ✅ Invitation sent to ${repDetails.fullName}`);
 
-      // Accept invitation via yopmail
-      console.log(`  📧 Accepting invitation via yopmail for ${repDetails.email}...`);
-      const invitePage = await teamPage.acceptInvitationViaYopmail(
+      // Accept invitation via Guerrilla Mail
+      console.log(`  📧 Accepting invitation via Guerrilla Mail for ${repDetails.email}...`);
+      const invitePage = await teamPage.acceptInvitationViaGuerrillaMail(
         repDetails.email,
-        password,
-        vettingData.otp
+        repInbox.sidToken,
+        password
       );
 
       // Handle OTP/login after password setup
@@ -381,6 +404,8 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
 
       if (invitePageUrl.includes('otp') || invitePageUrl.includes('sign_in')) {
         console.log(`  🔑 OTP/Login page detected for ${repDetails.email}...`);
+        const existingMsgs = await checkGuerrillaInbox(repInbox.sidToken).catch(() => []);
+        const excludeMailIds = new Set(existingMsgs.map((m) => String(m.mail_id)));
 
         if (invitePageUrl.includes('sign_in')) {
           const emailInput = invitePage.getByRole('textbox', { name: 'you@company.com' });
@@ -394,8 +419,14 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
 
         const digit1 = invitePage.getByRole('textbox', { name: 'Digit 1' });
         if (await digit1.isVisible({ timeout: 5000 }).catch(() => false)) {
-          console.log('  🔢 Filling static OTP: 733702');
-          const otpDigits = vettingData.otp.split('');
+          console.log(`  📧 Waiting for Rep OTP email in Guerrilla Mail (${repDetails.email})...`);
+          const { otp: repOtp } = await waitForOtpFromGuerrillaMail(repInbox.sidToken, {
+            timeoutMs: 60000,
+            pollIntervalMs: 3000,
+            excludeMailIds,
+          });
+          console.log(`  🔢 Filling Rep OTP from Guerrilla Mail: ${repOtp}`);
+          const otpDigits = repOtp.split('');
           for (let d = 0; d < otpDigits.length; d++) {
             await invitePage.getByRole('textbox', { name: `Digit ${d + 1}` }).fill(otpDigits[d]);
           }
@@ -447,14 +478,16 @@ test.describe('Contractor Lifecycle: Vetting → Admin Approval → Wallet Fundi
 
         // Re-navigate to Team page to verify updated count and invite next rep
         if (i < 3) {
-          await page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/team', { waitUntil: 'domcontentloaded' });
+          const teamBaseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+          await page.goto(`${teamBaseUrl}/team`, { waitUntil: 'domcontentloaded' });
           await page.waitForTimeout(2000);
         }
       }
     }
 
     // Refresh and verify final Team page status
-    await page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/team', { waitUntil: 'domcontentloaded' });
+    const finalTeamBaseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+    await page.goto(`${finalTeamBaseUrl}/team`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(2000);
 
     console.log('\n==================================================');

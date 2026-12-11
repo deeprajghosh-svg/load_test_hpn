@@ -22,9 +22,8 @@ async function runAndGenerateReport() {
 
   const jsonReportPath = path.resolve(reportsDir, 'security-results.json');
 
-  let rawOutput = '';
   try {
-    rawOutput = execSync(
+    execSync(
       `npx playwright test tests/security/ --reporter=json > "${jsonReportPath}"`,
       { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }
     );

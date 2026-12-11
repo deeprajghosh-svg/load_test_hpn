@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import { LeadApiHelper } from '../../helpers/lead-api.helper';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -75,8 +75,6 @@ test.describe('Pincode 10553 Referral Lead Creation & Multi-Tier Routing Cascade
 
   test('TC08: Create Referral Lead for Pincode 10553, Cascade API Routing & Admin Activity History Verification', async ({
     page,
-    loginPage,
-    referralLeadPage,
     adminApprovalPage,
     request,
   }) => {

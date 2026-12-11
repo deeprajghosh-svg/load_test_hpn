@@ -97,29 +97,3 @@ export function getZipsByGroup(groupName: string): string[] {
     .filter((r) => r.groupName.toLowerCase().includes(lowerGroup))
     .map((r) => r.zipCode);
 }
-
-/**
- * Returns all ZIP codes for a particular State (e.g. "ME", "NY", "NH").
- */
-export function getZipsByState(stateCode: string): string[] {
-  const records = loadZipAllocations();
-  const upperState = stateCode.toUpperCase();
-  return records.filter((r) => r.state.toUpperCase() === upperState).map((r) => r.zipCode);
-}
-
-/**
- * Returns a list of unique group names in the allocation master list.
- */
-export function getAllGroups(): string[] {
-  const records = loadZipAllocations();
-  return Array.from(new Set(records.map((r) => r.groupName).filter(Boolean)));
-}
-
-/**
- * Returns a random valid ZIP code belonging to the specified Group Name.
- */
-export function getRandomZipForGroup(groupName: string): string | undefined {
-  const zips = getZipsByGroup(groupName);
-  if (zips.length === 0) return undefined;
-  return zips[Math.floor(Math.random() * zips.length)];
-}

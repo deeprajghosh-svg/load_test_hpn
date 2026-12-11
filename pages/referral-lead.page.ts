@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export interface LeadDetails {
@@ -12,49 +12,40 @@ export interface LeadDetails {
 
 export class ReferralLeadPage extends BasePage {
   readonly networkLink: Locator;
-  readonly createReferralBtn: Locator;
   readonly firstNameInput: Locator;
   readonly lastNameInput: Locator;
   readonly phoneInput: Locator;
   readonly emailInput: Locator;
+  readonly addressInput: Locator;
   readonly zipInput: Locator;
-  readonly tradeDropdownBtn: Locator;
   readonly submitReferralBtn: Locator;
-  readonly leadDashboardLink: Locator;
 
   constructor(page: Page) {
     super(page);
     this.networkLink = page.getByRole('link', { name: 'Network', exact: true });
-    this.createReferralBtn = page.locator('a, button').filter({ hasText: /Create a Referral Lead/i }).first();
     
     this.firstNameInput = page.locator('input[placeholder*="John"], input[name="firstName"]').first();
     this.lastNameInput = page.locator('input[placeholder*="Smith"], input[name="lastName"]').first();
     this.phoneInput = page.locator('input[placeholder*="555"], input[name="phone"], input[type="tel"]').first();
     this.emailInput = page.locator('input[placeholder*="john@email.com"], input[name="email"], input[type="email"]').first();
-    this.zipInput = page.locator('input[placeholder*="Main Street"], input[placeholder*="Zip"], input[name="address"]').first();
-    
-    // Updated trade dropdown locator to match "Select a trade..." or label container button
-    this.tradeDropdownBtn = page.locator('button').filter({ hasText: /Select a trade|What Trade/i }).first();
+    this.addressInput = page.locator('input[placeholder*="Main Street"], input[name="address"]').first();
+    this.zipInput = page.locator('input[placeholder="62701"], input[placeholder*="Zip"], input[name="zipCode"]').first();
     this.submitReferralBtn = page.getByRole('button', { name: /Submit Referral/i });
-
-    // User specified navigation button for Lead Activity Dashboard
-    this.leadDashboardLink = page.locator(
-      "xpath=//a[contains(@class, 'bg-gray-100') and contains(@class, 'text-primary')] | //a[contains(@href, 'leads') or contains(@href, 'dashboard')]"
-    ).first();
   }
 
   /** Navigate to Network -> Create Referral page */
   async navigateToCreateReferral(): Promise<void> {
     console.log('\n🧭 Navigating to Create Referral page...');
     
-    await this.page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/network/referrals/create', {
+    const baseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+    await this.page.goto(`${baseUrl}/network/referrals/create`, {
       waitUntil: 'domcontentloaded',
     }).catch(() => {});
     await this.page.waitForTimeout(1500);
 
     let isInputVisible = await this.firstNameInput.isVisible({ timeout: 5000 }).catch(() => false);
     if (!isInputVisible) {
-      await this.page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/network', { waitUntil: 'domcontentloaded' }).catch(() => {});
+      await this.page.goto(`${baseUrl}/network`, { waitUntil: 'domcontentloaded' }).catch(() => {});
       await this.page.waitForTimeout(1500);
       
       const btn = this.page.locator('a, button').filter({ hasText: /Create a Referral Lead|Create Referral/i }).first();
@@ -85,20 +76,10 @@ export class ReferralLeadPage extends BasePage {
     await this.phoneInput.fill(phone);
     await this.emailInput.fill(email);
 
-    // Zip / Address input
+    // Property Address & Zip Code inputs
+    await this.addressInput.fill(`123 Main Street, Barre, MA`);
     await this.zipInput.fill(zip);
-    await this.page.waitForTimeout(1500);
-
-    // Click suggested address option if dropdown appears
-    const addressOption = this.page.getByRole('button', { name: /New York, NY|04097/i }).first();
-    if (await addressOption.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await addressOption.click();
-    } else {
-      const genericOption = this.page.locator('[role="option"], [role="button"]').filter({ hasText: zip }).first();
-      if (await genericOption.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await genericOption.click();
-      }
-    }
+    await this.page.waitForTimeout(1000);
 
     // Select Trade from dropdown
     console.log(`  Selecting Trade dropdown...`);
@@ -141,28 +122,4 @@ export class ReferralLeadPage extends BasePage {
     return { firstName: fn, lastName: ln, phone };
   }
 
-  /** Navigate to Lead Activity Dashboard */
-  async navigateToLeadActivityDashboard(): Promise<void> {
-    console.log('\n📊 Navigating to Contractor Lead Activity Dashboard');
-    await this.page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/dashboard', {
-      waitUntil: 'domcontentloaded',
-    }).catch(() => {});
-    await this.page.waitForTimeout(1000);
-  }
-
-  /** Verify that a lead is visible on the dashboard */
-  async verifyLeadReceivedInDashboard(homeownerNameOrPhone: string): Promise<boolean> {
-    console.log(`🔍 Checking Lead Dashboard for homeowner/lead: "${homeownerNameOrPhone}"`);
-    await this.navigateToLeadActivityDashboard();
-
-    const leadLocator = this.page.locator(`text=${homeownerNameOrPhone}`);
-    const isVisible = await leadLocator.first().isVisible({ timeout: 6000 }).catch(() => false);
-
-    if (isVisible) {
-      console.log(`  ✅ Verified lead "${homeownerNameOrPhone}" is visible on Lead Activity Dashboard`);
-    } else {
-      console.log(`  ℹ️ Lead "${homeownerNameOrPhone}" checked on Dashboard URL: ${this.page.url()}`);
-    }
-    return isVisible;
-  }
 }

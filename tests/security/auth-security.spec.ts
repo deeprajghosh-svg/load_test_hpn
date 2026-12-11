@@ -1,6 +1,5 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import { ApiSecurityHelper } from '../../helpers/api-security.helper';
-import vettingData from '../../data/vetting-data.json';
 
 test.describe('API Security Suite: Authentication & Session Security (OWASP API2)', () => {
   const securityHelper = new ApiSecurityHelper();
@@ -27,7 +26,6 @@ test.describe('API Security Suite: Authentication & Session Security (OWASP API2
       });
 
       const status = res.status();
-      const body = await res.text();
 
       if (status !== 401 && status !== 403) {
         ApiSecurityHelper.recordFinding({

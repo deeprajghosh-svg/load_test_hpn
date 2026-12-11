@@ -11,7 +11,8 @@
     "Cleaning",
     "Decks",
     "Electrical",
-    "Flooring — Carpet, Tile, Hardwood"
+    "Flooring — Carpet, Tile, Hardwood",
+    "Basement Waterproofing"
   ],
   "registeredAccounts": [
     {
@@ -291,6 +292,19 @@
       "status": "Active Seat",
       "registeredAt": "2026-09-30",
       "pincode": "04097",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000
+    },
+    {
+      "email": "t4742@yopmail.com",
+      "fullName": "Marcus Sutherland",
+      "trade": "Basement Waterproofing",
+      "companyName": "Liberty Basement Waterproofing Contracting Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-10-05",
+      "pincode": "04097",
+      "groupName": "Augusta, ME",
       "vettingCompleted": true,
       "walletFunded": true,
       "walletBalance": 1000

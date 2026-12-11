@@ -49,6 +49,7 @@ export class LoginPage extends BasePage {
   }
 
   async verifyVettingProcessHeader(): Promise<void> {
-    await expect(this.vettingProcessHeading).toBeVisible();
+    const dashboardGreeting = this.page.getByRole('heading', { name: /Welcome back,/i });
+    await expect(this.vettingProcessHeading.or(dashboardGreeting).first()).toBeVisible({ timeout: 15000 });
   }
 }

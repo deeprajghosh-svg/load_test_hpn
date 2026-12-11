@@ -1,7 +1,7 @@
 // load-tests/config.js
 export const CONFIG = {
-  BASE_URL: __ENV.BASE_URL || 'https://backend-api-a5c3evhccbhqbsfj.a03.azurefd.net',
-  FRONTEND_URL: __ENV.FRONTEND_URL || 'https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net',
+  BASE_URL: __ENV.BASE_URL || 'https://weavers-demo-f7d2avbwgffyashh.eastus2-01.azurewebsites.net',
+  FRONTEND_URL: __ENV.FRONTEND_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net',
   
   // Default test credentials
   TEST_EMAIL: __ENV.TEST_EMAIL || 'hpnadmin@yopmail.com',

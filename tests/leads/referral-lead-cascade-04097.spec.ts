@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import { LeadApiHelper } from '../../helpers/lead-api.helper';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -231,7 +231,7 @@ test.describe('Pincode 04097 Multi-Tier Routing Cascade (Primary Decline → Sec
     await adminApprovalPage.searchAndOpenLead(homeowner.firstName);
 
     // Open Activity & History tab and capture full-page screenshot
-    const screenshotPath = await adminApprovalPage.openActivityTabAndCaptureScreenshot(homeowner.firstName);
+    await adminApprovalPage.openActivityTabAndCaptureScreenshot(homeowner.firstName);
 
     // Verify Activity & History tab logs contain cascade lifecycle events
     await adminApprovalPage.verifyActivityAndHistoryTab();

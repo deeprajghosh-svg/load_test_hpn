@@ -2,12 +2,10 @@ import { test, expect, request } from '@playwright/test';
 import { LeadApiHelper } from '../../helpers/lead-api.helper';
 import {
   ensureGroupsInitialized,
-  getAllActiveContractors,
-  getGroupIndex,
-  getGroupData
+  getAllActiveContractors
 } from '../../utils/group-allocator';
 
-const BASE_URL = process.env.BASE_URL || 'https://backend-api-a5c3evhccbhqbsfj.a03.azurefd.net';
+const BASE_URL = process.env.BASE_URL || 'https://weavers-demo-f7d2avbwgffyashh.eastus2-01.azurewebsites.net';
 const CONTRACTOR_PASSWORD = process.env.TEST_PASSWORD || 'Test@1234';
 const STATIC_OTP = process.env.TEST_OTP || '733702';
 
@@ -67,7 +65,6 @@ test.describe('Final Pipeline 2: Group-Wise Lead Lifecycle & Swagger Verificatio
     // 3. Create a Referral Lead with Random Trade (1 to 20)
     const randomTradeId = Math.floor(Math.random() * 20) + 1;
     const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const homeownerName = `Homeowner Test ${randomNum}`;
 
     console.log(`\n📝 Contractor A creating lead with Trade ID #${randomTradeId} targeted at Contractor B...`);
     const createRes = await leadHelper.createLead(apiContext, authA.token, {

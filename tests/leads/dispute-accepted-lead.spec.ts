@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import { LeadApiHelper } from '../../helpers/lead-api.helper';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import * as fs from 'fs';
 import * as path from 'path';
 

@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/base.fixture';
+import { test } from '../../fixtures/base.fixture';
 
 test.describe('Update Contractor Secondary & Tertiary Trades for Cleaning Cascade', () => {
   test('Update Megan Prescott (Secondary = Cleaning) & Grace Carlisle (Tertiary = Cleaning)', async ({

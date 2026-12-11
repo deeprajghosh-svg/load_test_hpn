@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -12,7 +12,6 @@ test('Fund wallet and configure secondary/tertiary trades for Olivia Gallagher (
   test.setTimeout(240000);
   const email = 't5534@yopmail.com';
   const fullName = 'Olivia Gallagher';
-  const trade = 'Closets';
   const password = vettingData.vettingPassword || 'Test@1234';
   const otp = vettingData.otp || '733702';
   const zipCode = '10553';
