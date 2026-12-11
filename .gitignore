@@ -5,6 +5,7 @@ blob-report/
 playwright/.cache/
 .env
 *.log
+bin/
 
 # Secrets / local env (keep only the template)
 .env.*
@@ -27,5 +28,3 @@ android-qa-output/
 # Generated reports (re-created by test/report scripts)
 reports/security-results.json
 reports/security-audit-report.md
-reports/lifecycle-*-report.*
-reports/lifecycle-*-summary.json
