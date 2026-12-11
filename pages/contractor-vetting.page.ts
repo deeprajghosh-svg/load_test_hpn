@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import * as path from 'path';
 
@@ -15,11 +15,8 @@ export interface VettingUploads {
 }
 
 export class ContractorVettingPage extends BasePage {
-  readonly vettingHeading: Locator;
-
   constructor(page: Page) {
     super(page);
-    this.vettingHeading = page.getByRole('heading', { name: /Contractor Vetting Process/i });
   }
 
   async navigateToVetting(): Promise<void> {
@@ -35,74 +32,14 @@ export class ContractorVettingPage extends BasePage {
     await this.page.waitForTimeout(1000);
   }
 
-  /** Resolve a relative upload path to absolute from project root */
-  private resolve(relativePath: string): string {
-    return path.resolve(process.cwd(), relativePath);
-  }
-
-  /** Open a vetting section by its button label text (regex) and upload a file */
-  private async openSectionAndUpload(
-    sectionNameRegex: RegExp,
-    filePath: string
-  ): Promise<void> {
-    const sectionBtn = this.page.getByRole('button', { name: sectionNameRegex });
-    await sectionBtn.first().waitFor({ state: 'visible', timeout: 10000 });
-    await sectionBtn.first().click();
-
-    // Wait for upload area to appear
-    const uploadArea = this.page.getByText(/Click to upload or drag and/i).first();
-    await uploadArea.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
-
-    const fileInput = this.page.locator('input[type="file"]').first();
-    await fileInput.waitFor({ state: 'attached', timeout: 8000 });
-    await fileInput.setInputFiles(this.resolve(filePath));
-
-    // Wait briefly for upload to register
-    await this.page.waitForTimeout(1500);
-    console.log(`  ✅ Uploaded "${path.basename(filePath)}" to "${sectionNameRegex.source}"`);
-  }
-
-  async completeAdditionalFiles(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Additional Files/i, filePath);
-  }
-
-  async completeBusinessRegistration(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Business Registration/i, filePath);
-  }
-
-  async completeGeneralLiability(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/General Liability Insurance/i, filePath);
-  }
-
-  async completeIdentityVerification(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Identity Verification/i, filePath);
-  }
-
-  async completeSelfieVerification(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Selfie Verification/i, filePath);
-  }
-
-  async completeTradeLicense(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Trade License/i, filePath);
-  }
-
-  async completeWorkersCompensation(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Workers Compensation/i, filePath);
-  }
-
-  async completeReferences(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/References/i, filePath);
-  }
-
-  async completeProfessionalStandards(filePath: string): Promise<void> {
-    await this.openSectionAndUpload(/Professional Standards/i, filePath);
-  }
-
   /** Upload documents strictly to sections that have their own dedicated file input */
   async completeAllSections(uploads: VettingUploads): Promise<void> {
-    // Wait for page to fully render vetting section buttons
-    await this.page.waitForSelector('button', { timeout: 10000 });
-    await this.page.waitForTimeout(1500);
+    // Wait for vetting section headers to render (avoid matching navbar buttons prematurely)
+    await this.page
+      .getByText(/Business Registration|General Liability Insurance|Identity Verification/i)
+      .first()
+      .waitFor({ state: 'visible', timeout: 20000 });
+    await this.page.waitForTimeout(1000);
 
     const sections: Array<[RegExp, string]> = [
       [/Additional Files/i,                      uploads.additionalFiles],

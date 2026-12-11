@@ -9,19 +9,6 @@ interface UserEndpointMetric {
   durationMs: number;
 }
 
-interface UserPerformanceReport {
-  userIndex: number;
-  email: string;
-  name: string;
-  trade: string;
-  endpoints: UserEndpointMetric[];
-  avgDurationMs: number;
-  totalDurationMs: number;
-  maxDurationMs: number;
-  minDurationMs: number;
-  allPassed: boolean;
-}
-
 test.describe('10-User Concurrent API Response Time & Latency Benchmark Suite', () => {
   const BASE_URL = 'https://weavers-demo-f7d2avbwgffyashh.eastus2-01.azurewebsites.net';
   const PASSWORD = 'Test@1234';

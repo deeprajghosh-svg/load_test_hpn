@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import vettingData from '../../data/vetting-data.json';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -540,9 +540,6 @@ test.describe('Admin Content Management & Contractor Portal Verification', () =>
     const calendarPopover = page.locator('[role="dialog"], [data-radix-popper-content-wrapper], .popover, .absolute.z-50');
     if (await calendarPopover.first().isVisible({ timeout: 2000 }).catch(() => false)) {
       // Always navigate to NEXT month to guarantee a future date
-      const allPopoverBtns = calendarPopover.first().locator('button');
-      const popoverBtnCount = await allPopoverBtns.count();
-
       // The last SVG-only button in the header row is typically the "next month" chevron
       // Click it to go to next month
       const chevronBtns = calendarPopover.first().locator('button:has(svg)');

@@ -5,14 +5,12 @@ export class BillingPage extends BasePage {
   readonly billingLink: Locator;
   readonly add1000Btn: Locator;
   readonly payNowBtn: Locator;
-  readonly balanceText: Locator;
 
   constructor(page: Page) {
     super(page);
     this.billingLink = page.getByRole('link', { name: 'Billing', exact: true });
     this.add1000Btn = page.getByRole('button', { name: '+ $1000' });
     this.payNowBtn = page.getByRole('button', { name: 'Pay Now' });
-    this.balanceText = page.getByText('$1000.00', { exact: true });
   }
 
   async navigateToBilling(): Promise<void> {

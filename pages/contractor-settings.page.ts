@@ -2,21 +2,17 @@ import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './base.page';
 
 export class ContractorSettingsPage extends BasePage {
-  readonly settingsLink: Locator;
   readonly tradeInfoTab: Locator;
   readonly secondaryDropdown: Locator;
   readonly tertiaryDropdown: Locator;
   readonly updateBtn: Locator;
-  readonly successToast: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.settingsLink = page.getByRole('link', { name: 'Settings' });
     this.tradeInfoTab = page.getByRole('tab', { name: 'Trade Information' });
     this.secondaryDropdown = page.getByRole('button', { name: 'Secondary' });
     this.tertiaryDropdown = page.getByRole('button', { name: 'Tertiary' });
     this.updateBtn = page.getByRole('button', { name: 'Update' });
-    this.successToast = page.getByText('Trade information updated');
   }
 
   async navigateToSettings(): Promise<void> {

@@ -1,4 +1,4 @@
-import { APIRequestContext, APIResponse, expect } from '@playwright/test';
+import { APIRequestContext, expect } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -31,20 +31,6 @@ export class ApiSecurityHelper {
   }
 
   /**
-   * Get all accumulated findings
-   */
-  static getFindings(): SecurityFinding[] {
-    return this.findings;
-  }
-
-  /**
-   * Clears accumulated findings
-   */
-  static clearFindings() {
-    this.findings = [];
-  }
-
-  /**
    * Authenticate and get token via API
    */
   async loginAndGetToken(
@@ -53,7 +39,7 @@ export class ApiSecurityHelper {
     pass: string,
     otp: string = '733702'
   ): Promise<{ token: string; companyId?: number | string; user?: any }> {
-    const loginRes = await apiContext.post(`${this.baseUrl}/v1/auth/login`, {
+    await apiContext.post(`${this.baseUrl}/v1/auth/login`, {
       data: { email, password: pass },
       headers: { 'Content-Type': 'application/json' },
     });

@@ -6,3 +6,25 @@ playwright/.cache/
 .env
 *.log
 bin/
+
+# Secrets / local env (keep only the template)
+.env.*
+!.env.example
+
+# Large binaries — GitHub rejects files over 100 MB
+*.apk
+*.aab
+*.ipa
+
+# Tool & agent scratch output
+.playwright-mcp/
+.kilo/
+**/.kilo/
+android-qa-output/
+.vscode/
+.idea/
+.DS_Store
+
+# Generated reports (re-created by test/report scripts)
+reports/security-results.json
+reports/security-audit-report.md

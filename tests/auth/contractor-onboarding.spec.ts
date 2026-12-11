@@ -1,6 +1,7 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import contractorData from '../../data/contractor-data.json';
-import { getZipInfo, getZipsByGroup, getRandomZipForGroup } from '../../utils/zip-allocator';
+import { getZipInfo, getZipsByGroup } from '../../utils/zip-allocator';
+import { createGuerrillaInbox, waitForOtpFromGuerrillaMail } from '../../utils/guerrilla-mail';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -13,6 +14,16 @@ function generateUniqueFullName(): string {
   const randomFirst = firsts[Math.floor(Math.random() * firsts.length)];
   const randomLast = lasts[Math.floor(Math.random() * lasts.length)];
   return `${randomFirst} ${randomLast}`;
+}
+
+/**
+ * Generates a unique 10-digit US phone number per onboarding attempt.
+ */
+function generateUniquePhone(): string {
+  const area = Math.floor(200 + Math.random() * 700);
+  const prefix = Math.floor(200 + Math.random() * 700);
+  const line = Math.floor(1000 + Math.random() * 9000);
+  return `${area}${prefix}${line}`;
 }
 
 /**
@@ -106,9 +117,12 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
       ? JSON.parse(fs.readFileSync(pincodeFilePath, 'utf8'))
       : { pincode: zipCode, registeredTrades: [], registeredAccounts: [] };
 
-    let candidates: string[] = (tradesData.allPrimaryTrades as string[]).filter(
-      (t) => !(currentPincodeData.registeredTrades || []).includes(t)
-    );
+    const targetTrade = process.env.TARGET_TRADE?.trim();
+    let candidates: string[] = targetTrade
+      ? [targetTrade]
+      : (tradesData.allPrimaryTrades as string[]).filter(
+          (t) => !(currentPincodeData.registeredTrades || []).includes(t)
+        );
 
     if (candidates.length === 0) {
       console.log(`All trades were marked registered for ${zipCode}. Resetting registeredTrades list for fresh test run...`);
@@ -121,6 +135,7 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
 
     let activeSeatTrade = '';
     let registeredEmail = '';
+    let registeredSidToken = '';
     let registeredFullName = '';
     let registeredZipCode = zipCode;
 
@@ -132,11 +147,12 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
       console.log(`\n🔍 Checking availability for Pincode: ${currentZip}`);
 
       for (const trade of candidates) {
-        const uid = Math.floor(1000 + Math.random() * 9000);
-        const email = `t${uid}@yopmail.com`;
+        const inbox = await createGuerrillaInbox();
+        const email = inbox.email;
         const fullName = generateUniqueFullName();
+        const phone = generateUniquePhone();
 
-        console.log(`\nTrying trade: "${trade}" in ${currentZip} with email: ${email} (Name: "${fullName}")`);
+        console.log(`\nTrying trade: "${trade}" in ${currentZip} with Guerrilla Mail: ${email} (Name: "${fullName}", Phone: ${phone})`);
 
         await contractorOnboardingPage.navigateToOnboarding();
         const actualTrade = await contractorOnboardingPage.fillStep1Info({
@@ -145,6 +161,7 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
           primaryTrade: trade,
           fullName,
           email,
+          phone,
         });
 
         const hasSeat = await contractorOnboardingPage.claimSeat();
@@ -153,6 +170,7 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
           console.log(`✅ Active seat claimed for trade: "${actualTrade}" in zip: ${currentZip}`);
           activeSeatTrade = actualTrade;
           registeredEmail = email;
+          registeredSidToken = inbox.sidToken;
           registeredFullName = fullName;
           break zipLoop; // proceed to remaining steps
         } else {
@@ -187,14 +205,22 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
     // ── Step 5: Verify "You're in." success screen ───────────────────────────
     await contractorOnboardingPage.verifyOnboardingSuccess();
 
-    // ── Go to Login & verify with OTP ────────────────────────────────────────
+    // ── Go to Login & verify with real OTP from Guerrilla Mail ──────────────
     await contractorOnboardingPage.clickGoToLogin();
 
-    await loginPage.loginWithOtp(
+    await loginPage.fillCredentials(
       registeredEmail,
-      contractorData.onboarding.password,
-      contractorData.auth.otp
+      contractorData.onboarding.password
     );
+
+    console.log(`📧 Waiting for OTP email in Guerrilla Mail (${registeredEmail})...`);
+    const { otp: otpCode } = await waitForOtpFromGuerrillaMail(registeredSidToken, {
+      timeoutMs: 60000,
+      pollIntervalMs: 3000,
+    });
+    console.log(`🔑 Received OTP from Guerrilla Mail: ${otpCode}`);
+
+    await loginPage.fillOtp(otpCode);
 
     await loginPage.verifyVettingProcessHeader();
 
@@ -208,6 +234,7 @@ test.describe('Contractor Onboarding & Verification Flow', () => {
     );
     tradesData.registeredAccounts.push({
       email: registeredEmail,
+      guerrillaSidToken: registeredSidToken,
       fullName: companyData.fullName || 'Contractor',
       trade: activeSeatTrade,
       companyName: companyData.companyName,

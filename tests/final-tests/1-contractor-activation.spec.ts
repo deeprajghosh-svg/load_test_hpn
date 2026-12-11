@@ -1,4 +1,4 @@
-import { test, expect, Browser, BrowserContext, Page } from '@playwright/test';
+import { test, BrowserContext, Page } from '@playwright/test';
 import * as path from 'path';
 import { ContractorOnboardingPage } from '../../pages/contractor-onboarding.page';
 import { LoginPage } from '../../pages/login.page';
@@ -14,8 +14,8 @@ import {
   ActiveContractor
 } from '../../utils/group-allocator';
 
-const ADMIN_URL = process.env.ADMIN_URL || 'https://hpn-prod-b4fgbcexdcenheht.a03.azurefd.net';
-const CONTRACTOR_URL = process.env.CONTRACTOR_URL || 'https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net';
+const ADMIN_URL = process.env.ADMIN_URL || 'http://dev-admin-cnejauefafb6bcdq.a03.azurefd.net';
+const CONTRACTOR_URL = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'hpnadmin@yopmail.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Test@1234';
 const STATIC_OTP = process.env.TEST_OTP || '733702';

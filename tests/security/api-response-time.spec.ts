@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures/base.fixture';
 import { ApiSecurityHelper } from '../../helpers/api-security.helper';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import vettingData from '../../data/vetting-data.json';
 
 interface BenchmarkResult {

@@ -58,7 +58,6 @@ export class ContractorOnboardingPage extends BasePage {
   readonly continueBtn: Locator;
 
   // Step 3 (Plan Selection) Locators
-  readonly planCheckboxes: Locator;
   readonly authorizePaymentBtn: Locator;
 
   // Step 4 (Payment Details) Locators
@@ -99,7 +98,6 @@ export class ContractorOnboardingPage extends BasePage {
     this.continueBtn = page.getByRole('button', { name: 'Continue' });
 
     // Step 3
-    this.planCheckboxes = page.locator('label');
     this.authorizePaymentBtn = page.getByRole('button', { name: 'Authorize Payment' });
 
     // Step 4
@@ -115,9 +113,14 @@ export class ContractorOnboardingPage extends BasePage {
   }
 
   async navigateToOnboarding(): Promise<void> {
-    const baseUrl = process.env.CONTRACTOR_URL || 'https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net';
+    const baseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+    await this.page.context().clearCookies();
     await this.page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
     await this.page.evaluate(() => {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch {}
       window.history.pushState({}, '', '/contractor/onboarding?step=1');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
@@ -216,7 +219,15 @@ export class ContractorOnboardingPage extends BasePage {
       .catch(() => {});
 
     const claimBtn = this.page.getByRole('button', { name: /Claim my seat/i });
-    if (await claimBtn.isVisible({ timeout: 10000 }).catch(() => false)) {
+    const waitlistOrRec = this.page
+      .getByRole('button', { name: /Join Waitlist|Waitlist|Request|Pick this one/i })
+      .or(this.page.getByText(/A few other groups in your area|Back to recommended|waitlist|seat is currently filled|recommended|already taken/i))
+      .first();
+
+    // Race between active seat button and waitlist/recommendation screen
+    await claimBtn.or(waitlistOrRec).waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+
+    if (await claimBtn.isVisible().catch(() => false)) {
       await claimBtn.click();
       return true;
     }
@@ -247,12 +258,27 @@ export class ContractorOnboardingPage extends BasePage {
   }
 
   async selectPlanOptions(): Promise<void> {
+    await this.authorizePaymentBtn.waitFor({ state: 'visible', timeout: 15000 });
+
     const labels = this.page.locator('label[for^="checkbox-"]');
+    const checkboxes = this.page.locator('input[type="checkbox"], [role="checkbox"]');
+    await labels.first().or(checkboxes.first()).waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+
     const labelCount = await labels.count();
     if (labelCount > 0) {
       for (let i = 0; i < labelCount; i++) {
         await labels.nth(i).click({ force: true });
         await this.page.waitForTimeout(200);
+      }
+    } else {
+      const cbCount = await checkboxes.count();
+      for (let i = 0; i < cbCount; i++) {
+        const cb = checkboxes.nth(i);
+        const isChecked = await cb.isChecked().catch(async () => (await cb.getAttribute('aria-checked')) === 'true');
+        if (!isChecked) {
+          await cb.click({ force: true });
+          await this.page.waitForTimeout(200);
+        }
       }
     }
 
@@ -372,23 +398,10 @@ export class ContractorOnboardingPage extends BasePage {
         console.log('  ✅ Clicked Continue button inside Authorize.Net iframe');
       }
 
-      // If modal is still open, close it or wait for it to dismiss
-      const closeModalBtn = this.page.getByRole('button', { name: /Close modal|Close/i });
-      if (await closeModalBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await closeModalBtn.click().catch(() => {});
-      }
-
-      // Wait a few seconds for Authorize.Net to communicate with the application
-      console.log('⏳ Waiting a few seconds for application to process payment token...');
-      await this.page.waitForTimeout(5000);
-
-      // Now click the main page's Authorize Payment button if visible
-      const authPaymentBtn = this.page.getByRole('button', { name: /Authorize Payment|Authorize \$\d+/i }).first();
-      if (await authPaymentBtn.isVisible({ timeout: 4000 }).catch(() => false)) {
-        console.log('  💳 Clicking final Authorize Payment button on main page...');
-        await authPaymentBtn.click();
-        await this.page.waitForTimeout(5000);
-      }
+      // Wait for Authorize.Net to process the payment and transition to Step 5 (do not re-click Authorize Payment)
+      console.log('⏳ Waiting for payment to complete...');
+      await modalHeading.waitFor({ state: 'hidden', timeout: 25000 }).catch(() => {});
+      await this.page.waitForTimeout(3000);
     } else {
       console.log('  ℹ️ Fallback: Using inline payment fields');
       await this.cardNumberInput.fill(payment.cardNumber);
@@ -401,7 +414,7 @@ export class ContractorOnboardingPage extends BasePage {
 
   async verifyOnboardingSuccess(): Promise<void> {
     console.log('⏳ Waiting for Step 5 confirmation (You\'re in / Success)...');
-    const successHeading = this.page.getByRole('heading', { name: /You're in|You.re in|Welcome/i });
+    const successHeading = this.page.getByRole('heading', { name: /You're in|You.re in|Welcome|all set/i });
     const waitlistHeading = this.page.getByRole('heading', { name: /forming a group|You.re on the list|waitlist/i });
     const waitlistParagraph = this.page.getByText(/Add yourself to the wait list|You.ve been added|wait list/i);
     const goToLoginBtn = this.page.getByRole('button', { name: /Go to Login|Login/i });
@@ -417,7 +430,7 @@ export class ContractorOnboardingPage extends BasePage {
     if (await loginBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
       await loginBtn.click();
     } else {
-      const baseUrl = process.env.CONTRACTOR_URL || 'https://contractor-frontend-hughgqdbhggne4a2.a03.azurefd.net';
+      const baseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
       await this.page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
     }
   }

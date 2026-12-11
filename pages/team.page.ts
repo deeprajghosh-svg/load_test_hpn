@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from './base.page';
+import { waitForVerificationLinkFromGuerrillaMail } from '../utils/guerrilla-mail';
 
 export interface InviteRepDetails {
   seatName: string;
@@ -13,12 +14,9 @@ export class TeamPage extends BasePage {
   readonly teamLink: Locator;
 
   // Invite Rep modal
-  readonly inviteRepBtn: Locator;
-  readonly seatDropdown: Locator;
   readonly nameInput: Locator;
   readonly emailInput: Locator;
   readonly phoneInput: Locator;
-  readonly sendInvitationBtn: Locator;
 
   // Status
   readonly pendingStatus: Locator;
@@ -26,11 +24,6 @@ export class TeamPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.teamLink = page.getByRole('link', { name: 'Team' });
-    this.inviteRepBtn = page.getByRole('button', { name: 'Invite Rep' });
-    this.seatDropdown = page.getByRole('combobox').filter({ hasText: /Select a seat|Select/i })
-      .or(page.locator('button[role="combobox"]'))
-      .or(page.locator('label:has-text("Seat") + div button'))
-      .first();
     this.nameInput = page.getByRole('textbox', { name: 'John Doe' })
       .or(page.locator('input[name="fullName"], input[placeholder*="John"], input[placeholder*="Name"]'))
       .first();
@@ -40,7 +33,6 @@ export class TeamPage extends BasePage {
     this.phoneInput = page.getByRole('textbox', { name: '(555) 123-' })
       .or(page.locator('input[name="phone"], input[placeholder*="555"], input[type="tel"]'))
       .first();
-    this.sendInvitationBtn = page.getByRole('button', { name: /Send Invitation|Send/i }).first();
     this.pendingStatus = page.getByText(/pending/i).first();
   }
 
@@ -51,7 +43,8 @@ export class TeamPage extends BasePage {
     if (isTeamLinkVisible) {
       await this.teamLink.click();
     } else {
-      await this.page.goto('https://contractor-edge-bwcveeaja5d3e8hm.a03.azurefd.net/team', { waitUntil: 'domcontentloaded' });
+      const baseUrl = process.env.CONTRACTOR_URL || 'http://dev-contractor-g9g7fbgjhbh8abdc.a03.azurefd.net';
+      await this.page.goto(`${baseUrl}/team`, { waitUntil: 'domcontentloaded' });
     }
     await this.page.waitForTimeout(2000);
     console.log(`  📍 Current URL after Team navigation: ${this.page.url()}`);
@@ -307,6 +300,67 @@ export class TeamPage extends BasePage {
     }
 
     // Submit password
+    const submitBtn = invitePage.getByRole('button', { name: /Submit|Set Password|Confirm|Accept/i }).first();
+    await submitBtn.click();
+    await invitePage.waitForTimeout(3000);
+    console.log('  ✅ Password set successfully!');
+
+    return invitePage;
+  }
+
+  /**
+   * Fetches the team invitation link from Guerrilla Mail API, opens it in a fresh browser context,
+   * sets the rep's password, and returns the resulting Page.
+   */
+  async acceptInvitationViaGuerrillaMail(
+    repEmail: string,
+    sidToken: string,
+    password: string
+  ): Promise<Page> {
+    console.log(`\n📧 Accepting invitation via Guerrilla Mail for: ${repEmail}`);
+    const browser = this.page.context().browser();
+    if (!browser) {
+      throw new Error('Browser instance not found on page context');
+    }
+
+    const rawInviteUrl = await waitForVerificationLinkFromGuerrillaMail(sidToken, {
+      timeoutMs: 60000,
+      pollIntervalMs: 3000,
+      urlPattern: /https?:\/\/[^\s"'<>]+/i,
+    });
+
+    let inviteUrl = rawInviteUrl;
+    try {
+      const resp = await fetch(rawInviteUrl, { redirect: 'manual' });
+      const loc = resp.headers.get('location');
+      if (loc) {
+        inviteUrl = loc.replace(/([^:])\/\//g, '$1/');
+      }
+    } catch {
+      // Keep rawInviteUrl if redirect resolution fails
+    }
+    console.log(`  🔗 Invite URL extracted: ${inviteUrl.substring(0, 80)}...`);
+
+    const inviteContext = await browser.newContext();
+    const invitePage = await inviteContext.newPage();
+    await invitePage.goto(inviteUrl, { waitUntil: 'domcontentloaded' });
+    await invitePage.waitForTimeout(3000);
+    console.log(`  📍 Invite page URL: ${invitePage.url()}`);
+
+    console.log('  🔐 Setting password on invite page...');
+    const passInputs = invitePage.locator('input[type="password"]');
+    const passCount = await passInputs.count();
+
+    if (passCount >= 2) {
+      await passInputs.nth(0).fill(password);
+      await passInputs.nth(1).fill(password);
+    } else {
+      const p1 = invitePage.locator('input[name="password"], input[placeholder*="Password"]').first();
+      const p2 = invitePage.locator('input[name="confirmPassword"], input[placeholder*="Confirm"]').first();
+      await p1.fill(password);
+      await p2.fill(password);
+    }
+
     const submitBtn = invitePage.getByRole('button', { name: /Submit|Set Password|Confirm|Accept/i }).first();
     await submitBtn.click();
     await invitePage.waitForTimeout(3000);

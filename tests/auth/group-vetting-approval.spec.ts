@@ -1,6 +1,6 @@
-import { test, expect } from '../../fixtures/base.fixture';
+import { test } from '../../fixtures/base.fixture';
 import vettingData from '../../data/vetting-data.json';
-import adminData from '../../data/admin-data.json';
+import adminData from '../../data/admin-data';
 import * as fs from 'fs';
 import * as path from 'path';
 

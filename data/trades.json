@@ -629,6 +629,67 @@
       "vettingCompleted": true,
       "walletFunded": true,
       "walletBalance": 1000
+    },
+    {
+      "email": "t4742@yopmail.com",
+      "fullName": "Marcus Sutherland",
+      "trade": "Basement Waterproofing",
+      "companyName": "Liberty Basement Waterproofing Contracting Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-10-05",
+      "pincode": "04097",
+      "groupName": "Augusta, ME",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000
+    },
+    {
+      "email": "inlfkoar@guerrillamailblock.com",
+      "guerrillaSidToken": "ch2nqu0sh2e6fgdvpj6b3j4ld6",
+      "fullName": "Elena Montgomery",
+      "trade": "Basement Waterproofing",
+      "companyName": "Solstice Basement Waterproofing Pro Specialists Group LLC",
+      "status": "Active Seat",
+      "registeredAt": "2026-12-07",
+      "pincode": "01005",
+      "vettingCompleted": true
+    },
+    {
+      "email": "ylssgsry@guerrillamailblock.com",
+      "guerrillaSidToken": "c8lal2268m9tmp7aah3jlame1s",
+      "fullName": "Christian Kingsley",
+      "trade": "Bathroom Remodeling — One Day",
+      "companyName": "Mastercraft Bathroom Remodeling Renovations Co.",
+      "status": "Active Seat",
+      "registeredAt": "2026-12-10",
+      "pincode": "01005",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000,
+      "secondaryTrade": "Cleaning",
+      "tertiaryTrade": "Flooring — Carpet, Tile, Hardwood",
+      "invitedReps": [
+        {
+          "fullName": "Rep Member 76071",
+          "email": "vavtxuql@guerrillamailblock.com",
+          "phone": "8259289225",
+          "status": "Active"
+        }
+      ],
+      "teamInviteCompleted": false
+    },
+    {
+      "email": "hpkpfrel@guerrillamailblock.com",
+      "guerrillaSidToken": "scbj8sk43ejh9uf5qedotpkrnr",
+      "fullName": "Ashley Carlisle",
+      "trade": "Carpet Cleaning",
+      "companyName": "Northstar Carpet Cleaning Masters Corporation",
+      "status": "Active Seat",
+      "registeredAt": "2026-12-10",
+      "pincode": "01005",
+      "vettingCompleted": true,
+      "walletFunded": true,
+      "walletBalance": 1000
     }
   ]
 }

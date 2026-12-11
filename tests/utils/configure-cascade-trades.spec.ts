@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/base.fixture';
+import { test } from '../../fixtures/base.fixture';
 import { ContractorSettingsPage } from '../../pages/contractor-settings.page';
 import vettingData from '../../data/vetting-data.json';
 
